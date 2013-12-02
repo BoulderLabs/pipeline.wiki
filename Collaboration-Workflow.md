@@ -13,6 +13,6 @@
 ### References
 * http://scottchacon.com/2011/08/31/github-flow.html
 * https://github.com/blog/1557-github-flow-in-the-browser
-* https://help.github.com/articles/how-do-i-add-a-collaborator
+* https://help.github.com/articles/how-do-i-set-up-a-team
 * http://nvie.com/posts/a-successful-git-branching-model/
 * [Version Control with Git](http://www.amazon.com/Version-Control-Git-collaborative-development/dp/1449316387)
