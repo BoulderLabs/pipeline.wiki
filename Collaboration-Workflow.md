@@ -1,4 +1,4 @@
-![open_source_collaboration_workflow_v8.png](http://jdimatteo.github.io/images/open_source_collaboration_workflow_v8.png)
+![open_source_collaboration_workflow_v8.png](http://jdimatteo.github.io/images/open_source_collaboration_workflow_v9.png)
 
 ### Objectives
 * stable and usable master branch
