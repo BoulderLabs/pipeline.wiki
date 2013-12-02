@@ -1,8 +1,8 @@
 ![open_source_collaboration_workflow_v8.png](http://jdimatteo.github.io/images/open_source_collaboration_workflow_v8.png)
 
 ### Objectives
-* stable master branch so developers can always have a good starting point
-* code review so that code is understandable and of high quality
+* stable and usable master branch
+* code review and testing so that master branch code is understandable and of high quality
 * someone other than original developer verifying test plan passes
 * as simple a a process as could possibly work (with the understanding that it can be made more complicated as needed)
 
