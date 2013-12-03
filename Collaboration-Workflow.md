@@ -4,10 +4,10 @@
 
 Bar will update hello.py, and Foo will code review it.
 
-# issue created with objective
-## on the [HelloWorld github repo page](https://github.com/FooBar11112222/HelloWorld), Bar clicks [Issues](https://github.com/FooBar11112222/HelloWorld/issues), and then [New Issue](https://github.com/FooBar11112222/HelloWorld/issues/new)
+1. issue created with objective
+    * on the [HelloWorld github repo page](https://github.com/FooBar11112222/HelloWorld), Bar clicks [Issues](https://github.com/FooBar11112222/HelloWorld/issues), and then [New Issue](https://github.com/FooBar11112222/HelloWorld/issues/new)
 ![NewIssue.png](http://jdimatteo.github.io/images/NewIssue.png)
-# blah
+2. blah
 
 ### Objectives
 * stable and usable master branch
