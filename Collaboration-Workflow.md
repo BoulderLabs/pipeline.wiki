@@ -1,4 +1,4 @@
-![open_source_collaboration_workflow_v9.png](http://jdimatteo.github.io/images/open_source_collaboration_workflow_v9.png)
+![open_source_collaboration_workflow.png](http://jdimatteo.github.io/images/open_source_collaboration_workflow.png)
 
 ### Example Hello World github usage
 
@@ -12,7 +12,7 @@ todo
 
 ### Prior Drafts
 * initial diagram, more complicated than current draft, with stable master but named release branch for a dedicated testing phase:
-![open_source_collaboration_workflow_v5.png](http://jdimatteo.github.io/images/open_source_collaboration_workflow_v5.png)
+![open_source_collaboration_workflow_with_release_phase.png](http://jdimatteo.github.io/images/open_source_collaboration_workflow_with_release_phase.png)
 
 ### References
 * http://scottchacon.com/2011/08/31/github-flow.html
