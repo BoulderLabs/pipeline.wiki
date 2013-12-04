@@ -19,7 +19,13 @@ $ git branch
 $ 
 ```
     * develop code, pushing regularly to branch
-    * add test plan, verify test plan passing, add test plan to automated regression suite
+```none
+$ git commit -a -m "Added name prompt, for #1"
+$ git push
+```
+        * note that if you [mention](https://github.com/blog/957-introducing-issue-mentions) the issue number followed by a # in the commit message like above, a comment will automatically be added to the issue with a link to the commit
+    * add test plan, verify test plan passing
+    * ideally add automated test plan (e.g. to Jenkins so that it is automatically tested on each commit, like [the Bam_Liquidator_Bin_Counter_Test Jenkins test that runs on every commit](http://tod.dfci.harvard.edu/jenkins/job/Bam_Liquidator_Bin_Counter_Test/)
 4. branch synced with master, automated regression tests confirmed passing, and merge request created
 5. peer code review (code reviewer or other peer also verifies testing passes, e.g. by adding comment "test passes")
 6. assignee responds to peer comments (usually with further commits, and re-syncing with master if significant time elapsing),  repeat prior step
@@ -39,6 +45,9 @@ $
 ### References
 * http://scottchacon.com/2011/08/31/github-flow.html
 * https://github.com/blog/1557-github-flow-in-the-browser
+* https://help.github.com/articles/using-pull-requests
+* https://github.com/blog/1377-create-and-delete-branches
+* https://github.com/blog/957-introducing-issue-mentions
 * https://help.github.com/articles/how-do-i-set-up-a-team
 * http://nvie.com/posts/a-successful-git-branching-model/
 * [Version Control with Git](http://www.amazon.com/Version-Control-Git-collaborative-development/dp/1449316387)
