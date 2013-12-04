@@ -10,24 +10,16 @@ Bar will update hello.py, and Foo will code review it.
 2. issue assignee creates feature branch or fork from master (branch preferred)
     * e.g. Bar [creates a branch](https://github.com/blog/1377-create-and-delete-branches)
 ![CreateBranch.png](http://jdimatteo.github.io/images/CreateBranch.png)
-3. objective completed in branch, and test plan added to issue (and verified passing, and ideally added to automated regression suite)
+3. objective completed in branch
+    * clone the branch
 ```none
-bash-3.2$ git clone -b greet-user https://github.com/FooBar11112222/HelloWorld.git
-Cloning into 'HelloWorld'...
-remote: Counting objects: 7, done.
-remote: Compressing objects: 100% (6/6), done.
-remote: Total 7 (delta 1), reused 3 (delta 0)
-Unpacking objects: 100% (7/7), done.
-bash-3.2$ git remote -v
-fatal: Not a git repository (or any of the parent directories): .git
-bash-3.2$ cd HelloWorld/
-bash-3.2$ git remote -v
-origin	https://github.com/FooBar11112222/HelloWorld.git (fetch)
-origin	https://github.com/FooBar11112222/HelloWorld.git (push)
-bash-3.2$ git branch
+$ git clone -b greet-user https://github.com/FooBar11112222/HelloWorld.git
+$ git branch
 * greet-user
-bash-3.2$ 
+$ 
 ```
+    * develop code, pushing regularly to branch
+    * add test plan, verify test plan passing, add test plan to automated regression suite
 4. branch synced with master, automated regression tests confirmed passing, and merge request created
 5. peer code review (code reviewer or other peer also verifies testing passes, e.g. by adding comment "test passes")
 6. assignee responds to peer comments (usually with further commits, and re-syncing with master if significant time elapsing),  repeat prior step
