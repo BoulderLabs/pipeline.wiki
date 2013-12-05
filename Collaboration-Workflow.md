@@ -31,9 +31,22 @@ $ git push
     * ![CreatePullRequestHeaderButton.png](http://jdimatteo.github.io/images/CreatePullRequestHeaderButton.png)
     * Update the pull request as you see fit, then click the "Send pull request" button
     * ![SendPullRequestButton.png](http://jdimatteo.github.io/images/SendPullRequestButton.png)
-5. peer code review (code reviewer or other peer also verifies testing passes, e.g. by adding comment "test passes")
-6. assignee responds to peer comments (usually with further commits, and re-syncing with master if significant time elapsing),  repeat prior step
-7. assignee merges branch with master when code reviewer gives the go ahead (e.g. with a comment "merge it")
+5. peer code review
+    * Foo opens pull requests and reviews the code changes under the "Files Changed" tab
+    * ![FilesChanged.png](http://jdimatteo.github.io/images/FilesChanged.png)
+    * Foo adds a comment to the diff:
+    * ![Feedback.png](http://jdimatteo.github.io/images/Feedback.png)
+6. assignee responds to peer comments
+    * Bar reads the reviewer comments, and pushes commits to the greet-user branch
+    * github automatically adds those commits to the pull request
+    * Foo reviews the changes, and signs off on it
+    * ![GoAhead.png](http://jdimatteo.github.io/images/GoAhead.png)
+7. assignee merges branch with master when code reviewer
+    * Bar clicks the "Merge pull request" button
+    * ![MergePullRequest.png](http://jdimatteo.github.io/images/MergePullRequest.png)
+    * Bar clicks the "Confirm merge" button
+    * the pull request is now marked as merged
+    * Bar can go ahead and close the issue
 8. Jenkins GUI wrapper jobs (and anything else using master) automatically uses updated master
 
 ### Objectives
