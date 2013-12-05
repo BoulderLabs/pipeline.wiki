@@ -9,14 +9,11 @@ Bar will update hello.py, and Foo will code review it.
 ![NewIssue.png](http://jdimatteo.github.io/images/NewIssue.png)
 2. issue assignee creates feature branch or fork from master (branch preferred)
     * e.g. Bar [creates a branch](https://github.com/blog/1377-create-and-delete-branches)
-![CreateBranch.png](http://jdimatteo.github.io/images/CreateBranch.png)
+    * ![CreateBranch.png](http://jdimatteo.github.io/images/CreateBranch.png)
 3. objective completed in branch
     * clone the branch
 ```none
 $ git clone -b greet-user https://github.com/FooBar11112222/HelloWorld.git
-$ git branch
-* greet-user
-$ 
 ```
     * develop code, pushing regularly to branch
 ```none
@@ -25,8 +22,15 @@ $ git push
 ```
         * note that if you [mention](https://github.com/blog/957-introducing-issue-mentions) the issue number followed by a # in the commit message like above, a comment will automatically be added to the issue with a link to the commit
     * add test plan, verify test plan passing
-    * ideally add automated test plan (e.g. to Jenkins so that it is automatically tested on each commit, like [the Bam_Liquidator_Bin_Counter_Test Jenkins test that runs on every commit](http://tod.dfci.harvard.edu/jenkins/job/Bam_Liquidator_Bin_Counter_Test/)
-4. branch synced with master, automated regression tests confirmed passing, and merge request created
+    * ![TestPlanAdded.png](http://jdimatteo.github.io/images/TestPlanAdded.png)
+    * ideally also add automated test so that it will continue to automatically be tested in the future (e.g. a diff test, like [the Bam_Liquidator_Bin_Counter_Test Jenkins test](http://tod.dfci.harvard.edu/jenkins/job/Bam_Liquidator_Bin_Counter_Test/), which runs automatically on every commit, and verifies that the counts have not changed since a prior run's calculated counts for a specific bam file)
+4. merge request created
+    * click the green "Compare & review" button
+    * ![PullRequestButton.png](http://jdimatteo.github.io/images/PullRequestButton.png)
+    * click the "Click to create a pull request for this comparison" header button
+    * ![CreatePullRequestHeaderButton.png](http://jdimatteo.github.io/images/CreatePullRequestHeaderButton.png)
+    * Update the pull request as you see fit, then click the "Send pull request" button
+    * ![SendPullRequestButton.png](http://jdimatteo.github.io/images/SendPullRequestButton.png)
 5. peer code review (code reviewer or other peer also verifies testing passes, e.g. by adding comment "test passes")
 6. assignee responds to peer comments (usually with further commits, and re-syncing with master if significant time elapsing),  repeat prior step
 7. assignee merges branch with master when code reviewer gives the go ahead (e.g. with a comment "merge it")
