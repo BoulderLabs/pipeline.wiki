@@ -1,5 +1,11 @@
 ![open_source_collaboration_workflow.png](http://jdimatteo.github.io/images/open_source_collaboration_workflow.png)
 
+### Objectives
+* stable and usable master branch
+* code review and testing so that master branch code is understandable and of high quality
+* someone other than original developer verifying test plan passes
+* as simple a a process as could possibly work (with the understanding that it can be made more complicated as needed)
+
 ### Example Hello World github usage
 
 Bar will update hello.py, and Foo will code review it.
@@ -48,12 +54,6 @@ $ git push
     * the pull request is now marked as merged
     * Bar can go ahead and close the issue
 8. Jenkins GUI wrapper jobs (and anything else using master) automatically uses updated master
-
-### Objectives
-* stable and usable master branch
-* code review and testing so that master branch code is understandable and of high quality
-* someone other than original developer verifying test plan passes
-* as simple a a process as could possibly work (with the understanding that it can be made more complicated as needed)
 
 ### Prior Drafts
 * initial diagram, more complicated than current draft, with stable master but named release branch for a dedicated testing phase:
