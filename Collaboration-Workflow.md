@@ -41,7 +41,7 @@ $ git push
     * github automatically adds those commits to the pull request
     * Foo reviews the changes, and signs off on it
     * ![GoAhead.png](http://jdimatteo.github.io/images/GoAhead.png)
-7. assignee merges branch with master when code reviewer
+7. assignee merges branch with master
     * Bar clicks the "Merge pull request" button
     * ![MergePullRequest.png](http://jdimatteo.github.io/images/MergePullRequest.png)
     * Bar clicks the "Confirm merge" button
