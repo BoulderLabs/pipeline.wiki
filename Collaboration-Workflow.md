@@ -32,7 +32,7 @@ $ git push
     * Update the pull request as you see fit, then click the "Send pull request" button
     * ![SendPullRequestButton.png](http://jdimatteo.github.io/images/SendPullRequestButton.png)
 5. peer code review
-    * Foo opens pull requests and reviews the code changes under the "Files Changed" tab
+    * Foo opens the pull request and reviews the code changes under the "Files Changed" tab
     * ![FilesChanged.png](http://jdimatteo.github.io/images/FilesChanged.png)
     * Foo adds a comment to the diff:
     * ![Feedback.png](http://jdimatteo.github.io/images/Feedback.png)
