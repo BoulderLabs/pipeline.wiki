@@ -44,6 +44,33 @@ $ bamliquidator 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam chr1 100 200 . 1
 120
 $ 
 ```
+(TODO: add examples with summary points > 1, and explain what extension length does)
 
 <a name="Developer"/>
 ### Developer Getting Started Check List
+#### Dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables
+#### Checkout, build the code, and verify runs
+```
+$ git clone git@github.com:BradnerLab/pipeline.git
+$ cd pipeline/bamliquidator_internal
+$ make
+$ ./bamliquidator_batch 
+usage: ./bamliquidator_batch cell_type bin_size ucsc_chrom_size_path bam_file_path hdf5_file
+
+e.g. ./bamliquidator_batch mm1s 100000 /grail/annotations/ucsc_chromSize.txt
+      /ifs/labs/bradner/bam/hg18/mm1s/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam
+
+note that this application is intended to be run from bamliquidator_batch.py -- see
+https://github.com/BradnerLab/pipeline/wiki for more information
+$ ../bamliquidator
+[ bamliquidator ] output to stdout
+1. bam file (.bai file has to be at same location)
+2. chromosome
+3. start
+4. stop
+5. strand +/-, use dot (.) for both strands
+6. number of summary points
+7. extension length
+
+$ 
+```
