@@ -7,12 +7,43 @@
 
 <a name="Overview"/>
 ### Overview
+* bamliquidator is a suite of tools for efficiently analyzing the density of short DNA sequence read alignments in the BAM file format
+    * the read counts across many genomes are grouped, normalized, graphed in interactive html files, and summarized
+    * for an interactive graph example, see this [summary](http://jdimatteo.github.io/Meta-Analysis/summary.html) and this [breakdown for a single chromosome](http://jdimatteo.github.io/Meta-Analysis/chr20.html)
+    * a whole genome can be processed and analyzed in less than 20 seconds (on modern hardware)
+    * a BAM file is a binary sequence alignment map -- see [SAMtools](http://samtools.sourceforge.net/) for more info
+    * the read counts and summaries are stored in HDF5 format where they can be efficiently read via Python [PyTables](http://www.pytables.org) or the [HDF5 C apis](www.hdfgroup.org/HDF5/)
+        * see here for a simple Python script example using the summary to show the hot spots and cold spots in a genome (TODO)
+        * the HDF5 files can be viewed directly with the cross platform tool [HDFView](http://www.hdfgroup.org/products/java/hdf-java-html/hdfview/)
+* there is also a simple command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
 
 <a name="Download"/>
 ### Download
+* the latest release can be downloaded here (TODO)
+* you can also [build from source yourself](#Developer)
 
 <a name="Usage"/>
 ### Usage
+#### bamliquidator_batch.py
+#### bamliquidator
+bamliquidator is run from the command line with 7 required positional arguments:
+```
+$ bamliquidator
+[ bamliquidator ] output to stdout
+1. bam file (.bai file has to be at same location)
+2. chromosome
+3. start
+4. stop
+5. strand +/-, use dot (.) for both strands
+6. number of summary points
+7. extension length
+```
+Example counting the number of reads on both strands from base pair 100 to 200 on chromosome 1 (inclusive):
+```
+$ bamliquidator 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam chr1 100 200 . 1 0
+120
+$ 
+```
 
 <a name="Developer"/>
 ### Developer Getting Started Check List
