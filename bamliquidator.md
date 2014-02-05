@@ -68,6 +68,8 @@ $ brew tap homebrew/science
 $ brew install samtools boost hdf5 google-perftools
 ```
 * TODO: test these steps
+* TODO: document instally pytables and the stuff for the graphs
+
 #### Checkout, build the code, and verify runs
 ```
 $ git clone git@github.com:BradnerLab/pipeline.git
