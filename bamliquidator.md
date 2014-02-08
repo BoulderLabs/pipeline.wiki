@@ -14,7 +14,7 @@
     * a whole genome can be processed and analyzed in less than 20 seconds (on modern hardware)
     * a BAM file is a binary sequence alignment map -- see [SAMtools](http://samtools.sourceforge.net/) for more info
     * the read counts and summaries are stored in HDF5 format where they can be efficiently read via Python [PyTables](http://www.pytables.org) or the [HDF5 C apis](www.hdfgroup.org/HDF5/)
-        * see here for a simple Python script example using the summary to show the hot spots and cold spots in a genome (TODO)
+        * see [here](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/hot_spot_csv.py) for a Python script example using the summary to show the hot spots and cold spots in a genome (TODO -- update to use master branch after re-integrated)
         * the HDF5 files can be viewed directly with the cross platform tool [HDFView](http://www.hdfgroup.org/products/java/hdf-java-html/hdfview/)
 * there is also a simple command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
 
