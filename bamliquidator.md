@@ -21,8 +21,11 @@
 <a name="Download"/>
 ### Download
 * the latest release can be downloaded here: http://jdimatteo.github.io/releases/bamliquidator_batch_201402090051.gz
-    * install prerequisites on Ubuntu 13.10: `sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1`
-* you can also [build from source yourself](#Developer)
+* install prerequisites on Ubuntu 13.10:
+    * `sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables`
+    * `sudo pip install bokeh`
+    * `sudo pip install six --upgrade`
+* alternatively, you can [build from source](#Developer)
 
 <a name="Usage"/>
 ### Usage
@@ -99,7 +102,8 @@ $
 ### Developer Getting Started Check List
 #### Dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
 * Ubuntu 13.10 or later
-    *  `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev clang-3.4 libc++-dev libgoogle-perftools-dev`
+    * install prerequisites under [build from source](#Download)
+    * `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev clang-3.4 libc++-dev libgoogle-perftools-dev`
 ```
 * Ubuntu 12.04 LTS
     * for clang see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-31207506
