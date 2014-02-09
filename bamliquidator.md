@@ -6,12 +6,13 @@
 [Developer Getting Started Check List](#Developer)
 ***
 
+![Bam Liquidator Table and Plot](http://jdimatteo.github.io/images/BamLiquidatorTableAndPlot.png)
+
 <a name="Overview"/>
 ### Overview
-* bamliquidator is a suite of tools for efficiently analyzing the density of short DNA sequence read alignments in the BAM file format
+* bamliquidator is a suite of tools for analyzing the density of short DNA sequence read alignments in the BAM file format
     * the read counts across many genomes are grouped, normalized, graphed in interactive html files, and summarized
     * for an interactive graph example, see this [summary](http://jdimatteo.github.io/Meta-Analysis/summary.html) and this [breakdown for a single chromosome](http://jdimatteo.github.io/Meta-Analysis/chr20.html)
-    * a whole genome can be processed and analyzed in less than 20 seconds (on modern hardware)
     * a BAM file is a binary sequence alignment map -- see [SAMtools](http://samtools.sourceforge.net/) for more info
     * the read counts and summaries are stored in HDF5 format where they can be efficiently read via Python [PyTables](http://www.pytables.org) or the [HDF5 C apis](www.hdfgroup.org/HDF5/)
         * see [here](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/hot_spot_csv.py) for a Python script example using the summary to show the hot spots and cold spots in a genome (TODO -- update to use master branch after re-integrated)
