@@ -98,15 +98,12 @@ $
 ### Developer Getting Started Check List
 #### Dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
 * Ubuntu 13.10 or later
-```
-$ sudo apt-get install samtools libhdf5-serial-dev libboost-all-dev clang libc++ libgoogle-perftools-dev
+    *  `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev clang-3.4 libc++-dev libgoogle-perftools-dev`
 ```
 * Ubuntu 12.04 LTS
     * for clang see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-31207506
     * for libc++ see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-33296709 
-```
-$ sudo apt-get install samtools libboost-all-dev libgoogle-perftools-dev
-```
+    * `sudo apt-get install samtools libboost-all-dev libgoogle-perftools-dev`
 * Mac OS X (10.8 or later)
 * install XCode (5 or later) and the command line utilities (TODO: link) for clang and libc++
 * install and use homebrew (TODO: link) for the rest of the dependencies
