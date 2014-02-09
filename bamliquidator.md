@@ -119,23 +119,23 @@ $
 
 <a name="Developer"/>
 ### Developer Getting Started Check List
-#### Dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
-* Ubuntu 13.10 or later
-    * install dependencies under [build from source](#Download)
-    * `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev clang-3.4 libc++-dev libgoogle-perftools-dev`
-* Ubuntu 12.04 LTS
-    * for clang see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-31207506
-    * for libc++ see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-33296709 
-    * `sudo apt-get install libbam-dev libboost-dev libgoogle-perftools-dev`
-* Mac OS X (10.8 or later)
-    * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities for clang and libc++
-        * to install the command line utilities, go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
-    * install and use [homebrew](http://brew.sh/) for the rest of the dependencies, and then run:
-        * `brew tap homebrew/science`
-        * `brew install samtools boost hdf5 google-perftools`
-#### Checkout, build the code, and verify runs
+1. Install Dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
+    * Ubuntu 13.10 or later
+        * install dependencies under [build from source](#Download)
+        * `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev clang-3.4 libc++-dev libgoogle-perftools-dev`
+    * Ubuntu 12.04 LTS
+        * for clang see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-31207506
+        * for libc++ see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-33296709 
+        * `sudo apt-get install libbam-dev libboost-dev libgoogle-perftools-dev`
+    * Mac OS X (10.8 or later)
+        * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities for clang and libc++
+            * to install the command line utilities, go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
+        * install and use [homebrew](http://brew.sh/) for the rest of the dependencies, and then run:
+            * `brew tap homebrew/science`
+            * `brew install samtools boost hdf5 google-perftools`
+2. Checkout, build the code, and verify runs
 ```
-$ git clone git@github.com:BradnerLab/pipeline.git
+$ git clone -b hot-spots git@github.com:BradnerLab/pipeline.git # todo: remove hot-spots branch after reintegrated
 $ cd pipeline/bamliquidator_internal
 $ make
 $ ./bamliquidator_batch 
