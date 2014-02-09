@@ -20,7 +20,7 @@
 
 <a name="Download"/>
 ### Download
-* the latest release can be downloaded here (TODO)
+* the latest release can be downloaded here: http://jdimatteo.github.io/releases/bamliquidator_batch_201402090051.gz
     * install prerequisites on Ubuntu 13.10: `sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1`
 * you can also [build from source yourself](#Developer)
 
