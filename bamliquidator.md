@@ -24,7 +24,8 @@
     * `sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables`
     * `sudo pip install bokeh`
     * `sudo pip install six --upgrade`
-2. download the latest release: http://jdimatteo.github.io/releases/bamliquidator_batch_201402090051.gz uncompress
+2. [download the latest release](http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz)
+    * e.g. `wget http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz`
 3. uncompress and run either bamliquidator or bamliquidator_batch
 ```
 $ tar -xzf bamliquidator_201402090142.tar.gz
