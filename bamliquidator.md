@@ -1,5 +1,5 @@
 > [Overview](#Overview)  
-> [Download](#Download)  
+> [Install](#Install)  
 > [Usage](#Usage)  
 > [Developer Getting Started Check List](#Developer)
 
@@ -16,8 +16,8 @@
         * the HDF5 files can be viewed directly with the cross platform tool [HDFView](http://www.hdfgroup.org/products/java/hdf-java-html/hdfview/)
 * there is also a simple command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
 
-<a name="Download"/>
-### Download
+<a name="Install"/>
+### Install
 1. install dependencies, e.g. on Ubuntu 13.10:
     * `sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables`
     * `sudo pip install bokeh`
@@ -121,7 +121,7 @@ $
 ### Developer Getting Started Check List
 1. Install Dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
-        * install dependencies under [build from source](#Download)
+        * install dependencies under [build from source](#Install)
         * `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev clang-3.4 libc++-dev libgoogle-perftools-dev`
     * Ubuntu 12.04 LTS
         * for clang see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-31207506
