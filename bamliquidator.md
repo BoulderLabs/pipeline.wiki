@@ -20,7 +20,7 @@
 
 <a name="Download"/>
 ### Download
-1. install dependencies on Ubuntu 13.10 (if you aren't using Ubuntu 13.10, please [build from source](#Developer):
+1. install dependencies, e.g. on Ubuntu 13.10:
     * `sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables`
     * `sudo pip install bokeh`
     * `sudo pip install six --upgrade`
