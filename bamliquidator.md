@@ -104,7 +104,6 @@ $
 * Ubuntu 13.10 or later
     * install prerequisites under [build from source](#Download)
     * `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev clang-3.4 libc++-dev libgoogle-perftools-dev`
-```
 * Ubuntu 12.04 LTS
     * for clang see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-31207506
     * for libc++ see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-33296709 
