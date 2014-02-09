@@ -1,10 +1,7 @@
-***
-##### Table of Contents  
-[Overview](#Overview)  
-[Download](#Download)  
-[Usage](#Usage)  
-[Developer Getting Started Check List](#Developer)
-***
+> [Overview](#Overview)  
+> [Download](#Download)  
+> [Usage](#Usage)  
+> [Developer Getting Started Check List](#Developer)
 
 ![Bam Liquidator Table and Plot](http://jdimatteo.github.io/images/BamLiquidatorTableAndPlot.png)
 
