@@ -8,7 +8,7 @@
 <a name="Overview"/>
 ### Overview
 * bamliquidator is a set of tools for analyzing the density of short DNA sequence read alignments in the BAM file format
-    * the read counts across multiple genomes are grouped, normalized, graphed in interactive html files, and summarized
+    * the read counts across multiple genomes are grouped, normalized, summarized, and graphed in interactive html files
     * for an interactive graph example, see this [summary](http://jdimatteo.github.io/Meta-Analysis/summary.html) and this [breakdown for a single chromosome](http://jdimatteo.github.io/Meta-Analysis/chr20.html)
     * a BAM file is a binary sequence alignment map -- see [SAMtools](http://samtools.sourceforge.net/) for more info
     * the read counts and summaries are stored in HDF5 format where they can be efficiently read via Python [PyTables](http://www.pytables.org) or the [HDF5 C apis](www.hdfgroup.org/HDF5/)
