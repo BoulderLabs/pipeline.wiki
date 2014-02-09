@@ -18,7 +18,7 @@
 
 <a name="Install"/>
 ### Install
-1. install dependencies, e.g. on Ubuntu 13.10:
+1. install dependencies, e.g. on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
     * `sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables`
     * `sudo pip install bokeh`
     * `sudo pip install six --upgrade`
