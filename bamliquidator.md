@@ -77,11 +77,10 @@ optional arguments:
                         bin size the longer the runtime and the larger the
                         data files (default is 100000).
 ```
-
 Example run:
 * `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/annotations/ucsc_chromSize.txt /grail/bam/hg18/kbm7/`
 * [full example with output and generated files](bamliquidator_batch_full_example_1)
-```
+
 #### bamliquidator
 bamliquidator is run from the command line with required positional arguments:
 ```
