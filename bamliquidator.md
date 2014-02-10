@@ -107,9 +107,9 @@ $
 1. Install Dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
         * install dependencies under [build from source](#Install)
-        * `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev clang-3.4 libc++-dev libgoogle-perftools-dev`
+        *  `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev clang-3.4 libc++-dev`
     * Ubuntu 12.04 LTS
-        1. `sudo apt-get install libbam-dev libboost-dev libgoogle-perftools-dev`
+        1. `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev`
         2. install clang
             1. `sudo apt-get install python-software-properties`
             2. `sudo add-apt-repository ppa:nmi/llvm-3.3`
