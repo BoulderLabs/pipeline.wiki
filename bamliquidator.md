@@ -104,7 +104,7 @@ $
 
 <a name="Developer"/>
 ### Developer Getting Started Check List
-1. Install Dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
+1. install dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
         * install dependencies under [Install](#Install)
         *  `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev clang-3.4 libc++-dev`
@@ -135,7 +135,7 @@ jdm@tod:~/Downloads/libcxx-build$ sudo make install
             * `ln -s /usr/local/Cellar/samtools/0.1.19/include/bam /usr/local/include/samtools`
                 * the installed samtools version may vary on your system, e.g. replace 0.1.19 with 0.1.20 or whatever number is installed in your /usr/local/Cellar/samtools/ directory
                 * this is so that the sam.h can be found in a default search path in the same directory "samtools" as setup by the Ubuntu package libbam-dev
-2. Checkout, build the code, and verify runs
+2. checkout, build the code, and verify runs
 ```
 $ git clone -b hot-spots git@github.com:BradnerLab/pipeline.git # todo: remove hot-spots branch after reintegrated
 $ cd pipeline/bamliquidator_internal
