@@ -14,7 +14,7 @@
     * the read counts and summaries are stored in HDF5 format where they can be efficiently read via Python [PyTables](http://www.pytables.org) or the [HDF5 C apis](www.hdfgroup.org/HDF5/)
         * see [here](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/hot_spot_csv.py) for a Python script example using the summary to show the hot spots and cold spots in a genome (TODO -- update to use master branch after re-integrated)
         * the HDF5 files can be viewed directly with the cross platform tool [HDFView](http://www.hdfgroup.org/products/java/hdf-java-html/hdfview/)
-* there is also a simple command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
+* there is also a command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
 
 <a name="Install"/>
 # Install
@@ -107,8 +107,10 @@ $
 <a name="Developers"/>
 # Developers
 * bamliquidator was developed at the Bradner Lab by Xin Zhong and Charles Lin, and bamliquidator_batch.py/bamliquidator_batch was developed by John DiMatteo under the direction of Charles Lin
+* additional contributors are welcome, please see [Collaboration Workflow](Collaboration-Workflow)
 
-#### Getting Started Check List
+<a name="Check-List"/>
+#### Developer Getting Started Check List
 1. install dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
         * install dependencies under [Install](#Install)
@@ -165,3 +167,12 @@ $ ../bamliquidator
 
 $ 
 ```
+
+#### Program Components
+
+1. [bamliquidator.h](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.h)/[cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.cpp)
+    * this defines the function liquidate, which reads the .bam file to do the counting
+    * this is used to create the bamliquidate command line executable ([bamliquidator.m.cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.m.cpp)), and is the core of bamliquidator_batch
+2. bamliquidator_batch
+
+TODO: update these component links to use master after hot-spots is reintegrated
