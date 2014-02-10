@@ -106,7 +106,7 @@ $
 ### Developer Getting Started Check List
 1. Install Dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
-        * install dependencies under [build from source](#Install)
+        * install dependencies under [Install](#Install)
         *  `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev clang-3.4 libc++-dev`
     * Ubuntu 12.04 LTS
         1. `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip`
