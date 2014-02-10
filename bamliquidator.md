@@ -1,12 +1,12 @@
 > [Overview](#Overview)  
 > [Install](#Install)  
 > [Usage](#Usage)  
-> [Developer Getting Started Check List](#Developer)
+> [Developers](#Developers)
 
 ![Bam Liquidator Table and Plot](http://jdimatteo.github.io/images/BamLiquidatorTableAndPlot.png)
 
 <a name="Overview"/>
-### Overview
+# Overview
 * bamliquidator is a set of tools for analyzing the density of short DNA sequence read alignments in the BAM file format
     * the read counts across multiple genomes are grouped, normalized, summarized, and graphed in interactive html files
     * for an interactive graph example, see this [summary](http://jdimatteo.github.io/Meta-Analysis/summary.html) and this [breakdown for a single chromosome](http://jdimatteo.github.io/Meta-Analysis/chr20.html)
@@ -17,7 +17,7 @@
 * there is also a simple command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
 
 <a name="Install"/>
-### Install
+# Install
 1. install dependencies, e.g. on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
     * `sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables`
     * `sudo pip install bokeh`
@@ -28,7 +28,7 @@
     * `tar -xzf bamliquidator_201402090142.tar.gz`
 
 <a name="Usage"/>
-### Usage
+# Usage
 #### bamliquidator_batch.py
 * bamliquidator_batch.py is run from the command line with required positional arguments, e.g.
     * `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/annotations/ucsc_chromSize.txt /grail/bam/hg18/kbm7/`
@@ -104,8 +104,11 @@ $
 ```
 (TODO: add examples with summary points > 1, and explain what extension length does)
 
-<a name="Developer"/>
-### Developer Getting Started Check List
+<a name="Developers"/>
+# Developers
+* bamliquidator was developed at the Bradner Lab by Xin Zhong and Charles Lin, and bamliquidator_batch.py/bamliquidator_batch was developed by John DiMatteo under the direction of Charles Lin
+
+#### Getting Started Check List
 1. install dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
         * install dependencies under [Install](#Install)
