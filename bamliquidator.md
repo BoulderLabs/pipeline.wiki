@@ -80,7 +80,7 @@ optional arguments:
 
 Example run:
 * `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/annotations/ucsc_chromSize.txt /grail/bam/hg18/kbm7/`
-* [example output](bamliquidator_batch_example_output1)
+* [full example with output and generated files](bamliquidator_batch_full_example_1)
 ```
 #### bamliquidator
 bamliquidator is run from the command line with required positional arguments:
@@ -119,6 +119,9 @@ $
         * install and use [homebrew](http://brew.sh/) for the rest of the dependencies, and then run:
             * `brew tap homebrew/science`
             * `brew install samtools boost hdf5 google-perftools`
+            * `ln -s /usr/local/Cellar/samtools/0.1.19/include/bam /usr/local/include/samtools`
+                * the installed samtools version may vary on your system, e.g. replace 0.1.19 with 0.1.20 or whatever number is installed in your /usr/local/Cellar/samtools/ directory
+                * this is so that the sam.h can be found in a default search path in the same directory "samtools" as setup by the Ubuntu package libbam-dev
 2. Checkout, build the code, and verify runs
 ```
 $ git clone -b hot-spots git@github.com:BradnerLab/pipeline.git # todo: remove hot-spots branch after reintegrated
