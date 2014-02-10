@@ -24,27 +24,9 @@
     * `sudo pip install six --upgrade`
 2. [download the latest release](http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz)
     * e.g. `wget http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz`
-3. uncompress and run either bamliquidator or bamliquidator_batch
+3. uncompress and [run either bamliquidator or bamliquidator_batch](#Usage)
 ```
 $ tar -xzf bamliquidator_201402090142.tar.gz
-$ cd bamliquidator_201402090142
-$ ./bamliquidator
-[ bamliquidator ] output to stdout
-1. bam file (.bai file has to be at same location)
-2. chromosome
-3. start
-4. stop
-5. strand +/-, use dot (.) for both strands
-6. number of summary points
-7. extension length
-
-$ ./bamliquidator_batch.py 
-usage: bamliquidator_batch.py [-h] [--output_directory OUTPUT_DIRECTORY]
-                              [--bin_counts_file BIN_COUNTS_FILE]
-                              [--bin_size BIN_SIZE]
-                              ucsc_chrom_sizes bam_file_path
-bamliquidator_batch.py: error: too few arguments
-$
 ```
 <a name="Usage"/>
 ### Usage
