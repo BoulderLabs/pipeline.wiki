@@ -30,7 +30,11 @@
 <a name="Usage"/>
 ### Usage
 #### bamliquidator_batch.py
-```
+* bamliquidator_batch.py is run from the command line with required positional arguments, e.g.
+    * `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/annotations/ucsc_chromSize.txt /grail/bam/hg18/kbm7/`
+    * [full example with output and generated files](bamliquidator_batch_full_example_1)
+* There are several optional arguments -- run with `--help` for the latest documentation, but here is a snapshot:
+    ```
 $ bamliquidator_batch.py --help
 usage: bamliquidator_batch.py [-h] [--output_directory OUTPUT_DIRECTORY]
                               [--bin_counts_file BIN_COUNTS_FILE]
@@ -76,10 +80,7 @@ optional arguments:
   --bin_size BIN_SIZE   Number of base pairs in each bin -- the smaller the
                         bin size the longer the runtime and the larger the
                         data files (default is 100000).
-```
-Example run:
-* `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/annotations/ucsc_chromSize.txt /grail/bam/hg18/kbm7/`
-* [full example with output and generated files](bamliquidator_batch_full_example_1)
+    ```
 
 #### bamliquidator
 bamliquidator is run from the command line with required positional arguments:
