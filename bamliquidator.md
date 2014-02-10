@@ -124,7 +124,7 @@ jdm@tod:~/Downloads/libcxx-build$ CC=clang CXX=clang++ cmake -G "Unix Makefiles"
 jdm@tod:~/Downloads/libcxx-build$ make
 jdm@tod:~/Downloads/libcxx-build$ sudo make install
             ````
-         4. install bokeh
+        4. install bokeh
              * `sudo pip install bokeh`
     * Mac OS X (10.8 or later)
         * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities for clang and libc++
