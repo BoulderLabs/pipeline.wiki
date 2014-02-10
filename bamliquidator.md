@@ -109,9 +109,21 @@ $
         * install dependencies under [build from source](#Install)
         * `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev clang-3.4 libc++-dev libgoogle-perftools-dev`
     * Ubuntu 12.04 LTS
-        * for clang see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-31207506
-        * for libc++ see steps at https://github.com/BradnerLab/pipeline/issues/4#issuecomment-33296709 
-        * `sudo apt-get install libbam-dev libboost-dev libgoogle-perftools-dev`
+        1. `sudo apt-get install libbam-dev libboost-dev libgoogle-perftools-dev`
+        2. install clang
+            1. `sudo apt-get install python-software-properties`
+            2. `sudo add-apt-repository ppa:nmi/llvm-3.3`
+            3. `sudo apt-get update`
+            4. `sudo apt-get install clang-3.3`
+        3. install libc++
+            * review instructions at http://libcxx.llvm.org/ , but the following worked for me:
+            ````
+jdm@tod:~/Downloads$ svn co http://llvm.org/svn/llvm-project/libcxx/trunk libcxx
+jdm@tod:~/Downloads$ mkdir libcxx-build; cd libcxx-build
+jdm@tod:~/Downloads/libcxx-build$ CC=clang CXX=clang++ cmake -G "Unix Makefiles" -DLIBCXX_CXX_ABI=libstdc++ -DLIBCXX_LIBSUPCXX_INCLUDE_PATHS="/usr/include/c++/4.6/;/usr/include/c++/4.6/x86_64-linux-gnu/" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local/libcxx ../libcxx
+jdm@tod:~/Downloads/libcxx-build$ make
+jdm@tod:~/Downloads/libcxx-build$ sudo make install
+            ````
     * Mac OS X (10.8 or later)
         * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities for clang and libc++
             * to install the command line utilities, go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
