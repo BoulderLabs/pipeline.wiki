@@ -1,3 +1,5 @@
+Generated output directory can be downloaded here: http://jdimatteo.github.io/data/example_1_output.tar.gz 
+
 ```
 jdm@tod:~/pipeline$ time python bamliquidator_batch.py /grail/annotations/ucsc_chromSize.txt /g
 rail/bam/hg18/kbm7/
