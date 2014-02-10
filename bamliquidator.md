@@ -24,10 +24,9 @@
     * `sudo pip install six --upgrade`
 2. [download the latest release](http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz)
     * e.g. `wget http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz`
-3. uncompress and [run either bamliquidator or bamliquidator_batch](#Usage)
-```
-$ tar -xzf bamliquidator_201402090142.tar.gz
-```
+3. uncompress
+    * `tar -xzf bamliquidator_201402090142.tar.gz`
+
 <a name="Usage"/>
 ### Usage
 #### bamliquidator_batch.py
@@ -77,6 +76,11 @@ optional arguments:
   --bin_size BIN_SIZE   Number of base pairs in each bin -- the smaller the
                         bin size the longer the runtime and the larger the
                         data files (default is 100000).
+```
+
+Example run:
+* `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/annotations/ucsc_chromSize.txt /grail/bam/hg18/kbm7/`
+* [example output](bamliquidator_batch_example_output1)
 ```
 #### bamliquidator
 bamliquidator is run from the command line with required positional arguments:
