@@ -36,7 +36,7 @@
 * there are several optional arguments
 * run `python bamliquidator_batch.py --help` for the latest documentation, but here is a snapshot:
 ```
-$ bamliquidator_batch.py --help
+$ python bamliquidator_batch.py --help
 usage: bamliquidator_batch.py [-h] [--output_directory OUTPUT_DIRECTORY]
                               [--bin_counts_file BIN_COUNTS_FILE]
                               [--bin_size BIN_SIZE]
@@ -59,14 +59,18 @@ positional arguments:
                         file, provide the .bam file path instead of a
                         directory. The parent directory of each .bam file is
                         interpreted as the cell type (e.g. mm1s might be an
-                        appropriate directory name). The .bam file name is
-                        also required to contain the genome type so that the
-                        corresponding entries in the ucsc_chrom_sizes file can
-                        be used. If your .bam files are not in this directory
-                        format, please consider creating a directory of sym
-                        links to your actual .bam and .bai files. If the .bam
-                        file already has 1 or more reads in the HDF5 counts
-                        file, then the .bam file is skipped.
+                        appropriate directory name). Bam files in the same
+                        directory are grouped together for plotting. Plots use
+                        normalized counts, such that all .bam files in the
+                        same directory have bin counts that add up to 1 for
+                        each chromosome. The .bam file name is also required
+                        to contain the genome type so that the corresponding
+                        entries in the ucsc_chrom_sizes file can be used. If
+                        your .bam files are not in this directory format,
+                        please consider creating a directory of sym links to
+                        your actual .bam and .bai files. If the .bam file
+                        already has 1 or more reads in the HDF5 counts file,
+                        then that .bam file is skipped.
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -86,7 +90,7 @@ optional arguments:
 #### bamliquidator
 bamliquidator is run from the command line with required positional arguments:
 ```
-$ bamliquidator
+$ ./bamliquidator
 [ bamliquidator ] output to stdout
 1. bam file (.bai file has to be at same location)
 2. chromosome
@@ -108,6 +112,7 @@ $
 # Developers
 * bamliquidator was developed at the Bradner Lab by Xin Zhong and Charles Lin, and bamliquidator_batch.py/bamliquidator_batch was developed by John DiMatteo under the direction of Charles Lin
 * additional contributors are welcome, please see [Collaboration Workflow](Collaboration-Workflow)
+* source code is available under [The MIT License](http://opensource.org/licenses/MIT): https://github.com/BradnerLab/pipeline
 
 <a name="Check-List"/>
 #### Developer Getting Started Check List
@@ -170,9 +175,22 @@ $
 
 #### Program Components
 
-1. [bamliquidator.h](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.h)/[cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.cpp)
-    * this defines the function liquidate, which reads the .bam file to do the counting
-    * this is used to create the bamliquidate command line executable ([bamliquidator.m.cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.m.cpp)), and is the core of bamliquidator_batch
-2. bamliquidator_batch
+The components of bamliquidator can all be used independently, but are run together by bamliquidator_batch.py:
+
+1. [bamliquidator.h](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.h)/[cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.cpp): generates the raw bin counts
+    * defines the function `liquidate`, which reads a .bam file to do the counting
+    * used to create the bamliquidate command line executable ([bamliquidator.m.cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.m.cpp)), and is the core of bamliquidator_batch
+2. [bamliquidator_batch.m.cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator_batch.m.cpp)
+    * calls the [liquidate](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.h) function on each chromosome in parallel, and writes the results in HDF5 format
+    * used to create the bamliquidator_internal/bamliquidator_batch command line utility, which is called by bamliquidator_batch.py
+2. [bamliquidator_batch.py](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidatorbatch.py): orchestrates the whole process, and is intended to be the primary user facing application
+    a. unless an h5 file has been provided for appending to, creates the counts.h5 file in the output directory
+    b. finds the .bam files to include in processing (see functions all_bam_files_in_directory and bam_files_with_no_counts called by main function)
+    c. runs bamliquidator_internal/bamliquidator_batch executable on each .bam file (see python function liquidate), storing the results in the counts.h5 file
+    d. calls the normalize_plot_and_summarize module
+3. [normalize_plot_and_summarize.py](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/normalize_plot_and_summarize.py): the post-processing of the bin counts
+    * normalized counts, percentiles, and summaries are calculated and stored in hdf5 tables in the file
+"normalized_counts.h5".
+    * plots are stored in .html files
 
 TODO: update these component links to use master after hot-spots is reintegrated
