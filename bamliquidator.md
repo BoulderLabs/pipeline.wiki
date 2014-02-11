@@ -175,9 +175,9 @@ $
 
 #### Program Components
 
-The components of bamliquidator can all be used independently, but are run together by bamliquidator_batch.py:
-
 ![bamliquidator_batch_sequence.png](http://jdimatteo.github.io/images/bamliquidator_batch_sequence.png)
+
+The components of bamliquidator can all be used independently, but are run together by bamliquidator_batch.py:
 
 1. [bamliquidator.h](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.h)/[cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.cpp): generates the raw bin counts
     * defines the function `liquidate`, which reads a .bam file to do the counting
