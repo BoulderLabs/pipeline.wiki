@@ -1,6 +1,7 @@
 > [Overview](#Overview)  
 > [Install](#Install)  
 > [Usage](#Usage)  
+> [Performance](#Performance) 
 > [Developers](#Developers)
 
 ![Bam Liquidator Table and Plot](http://jdimatteo.github.io/images/BamLiquidatorTableAndPlot.png)
@@ -107,6 +108,15 @@ $ bamliquidator 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam chr1 100 200 . 1
 $ 
 ```
 (TODO: add examples with summary points > 1, and explain what extension length does)
+
+<a name="Performance"/>
+# Performance
+
+dog | bird | cat
+----|------|----
+foo | foo  | foo
+bar | bar  | bar
+baz | baz  | baz
 
 <a name="Developers"/>
 # Developers
