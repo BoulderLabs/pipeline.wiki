@@ -115,7 +115,7 @@ $
 CPU                      | Memory            | Harddisk         | OS          | Liquidation seconds (cold/warmed) | Batch seconds (cold/warmed)  |Notes
 -------------------------|-------------------|------------------|-------------|-------------|---------|----
 2GHz Core i7-3667U (dual core) | 8 GB 1600MHz DDR3 | Apple SSD TS128E | Mac OS 10.8 | 22.070482 / 20.853430 | 26.841s / 25.203s | git commit [566a2eb](https://github.com/BradnerLab/pipeline/tree/566a2eb86a5a2224780a666d60bef26fc7f66bc2)
-2.1GHz Opteron 6272 (32 cores) | 128 GB | slow ~12 MB/sec NAS | Ubuntu 12.04.4 LTS | 111.846415 / 18.015 | 118.630 / 11.771622 | git commit [566a2eb](https://github.com/BradnerLab/pipeline/tree/566a2eb86a5a2224780a666d60bef26fc7f66bc2)
+2.1GHz Opteron 6272 (32 cores) | 128 GB | ~12 MB/sec NAS | Ubuntu 12.04.4 LTS | 111.846415 / 18.015 | 118.630 / 11.771622 | git commit [566a2eb](https://github.com/BradnerLab/pipeline/tree/566a2eb86a5a2224780a666d60bef26fc7f66bc2)
 2.1GHz Opteron 6272 (32 cores) | 128 GB | Dual SSD | Ubuntu 12.04.4 LTS | 11.629656 / 12.311273 | 20.531 / 18.841s | git commit [566a2eb](https://github.com/BradnerLab/pipeline/tree/566a2eb86a5a2224780a666d60bef26fc7f66bc2)
 
 Tests results are from the following command.  The .bam file and and ucsc_chromSize.txt file can be downloaded here (TODO: ask Charles if he knows of a .bam file and ucsc_chromSize.txt freely downloadable, and provide links).
