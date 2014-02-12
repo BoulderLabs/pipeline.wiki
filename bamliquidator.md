@@ -126,6 +126,8 @@ time python bamliquidator_batch.py path_foo/ucsc_chromSize.txt path_bar/04032013
 
 The batch time is the real time reported by the time command, and the liquidation time is the time reported in the output formatted like "Liquidation completed in 22.070482 seconds".  The first time is from a cold run, and the second time is from a consecutive run which probably utilizes the bam file cached in RAM.  To ensure the cold run is really cold, execute with a clean boot of the computer or on Linux [clear the cache](http://www.linuxinsight.com/proc_sys_vm_drop_caches.html) by running `sync` followed by `echo 3 > /proc/sys/vm/drop_caches` .
 
+Please email jdimatteo@gmail.com if you have results you would like to share (please use the same .bam file and ucsc_chromSize.txt file).
+
 <a name="Developers"/>
 # Developers
 * bamliquidator was developed at the Bradner Lab by Xin Zhong and Charles Lin, and bamliquidator_batch.py/bamliquidator_batch was developed by John DiMatteo under the direction of Charles Lin
