@@ -19,10 +19,13 @@
 
 <a name="Install"/>
 # Install
-1. install dependencies, e.g. on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
-    * `sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables`
-    * `sudo pip install bokeh`
-    * `sudo pip install six --upgrade`
+1. install dependencies
+    * e.g. on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
+    ````
+sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables
+sudo pip install bokeh
+sudo pip install six --upgrade
+    ````
 2. [download the latest release](http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz)
     * e.g. `wget http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz`
 3. uncompress
@@ -139,14 +142,21 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 1. install dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
         * install dependencies under [Install](#Install)
-        *  `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev clang-3.4 libc++-dev`
+        ````
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev clang-3.4 libc++-dev
+        ````
     * Ubuntu 12.04 LTS
-        1. `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip`
-        2. install clang
-            1. `sudo apt-get install python-software-properties`
-            2. `sudo add-apt-repository ppa:nmi/llvm-3.3`
-            3. `sudo apt-get update`
-            4. `sudo apt-get install clang-3.3`
+        1. dependencies in default apt repo:
+        ````
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip
+        ````
+        2. install clang:
+        ````
+sudo apt-get install python-software-properties
+sudo add-apt-repository ppa:nmi/llvm-3.3
+sudo apt-get update
+sudo apt-get install clang-3.3
+        ````
         3. install libc++
             * review instructions at http://libcxx.llvm.org/ , but the following worked for me:
             ````
