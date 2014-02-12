@@ -114,7 +114,7 @@ $
 
 CPU                      | Memory            | Harddisk         | OS          | Liquidation (cold/warmed) | Batch (cold/warmed)  |Notes
 -------------------------|-------------------|------------------|-------------|-------------|---------|----
-2GHz Core i7 (dual core) | 8 GB 1600MHz DDR3 | APPLE SSD TS128E | Mac OS 10.8 | 22.070482s/20.853430s | 26.841s/25.203s | git commit 566a2eb86a5a2224780a666d60bef26fc7f66bc2
+2GHz Core i7 (dual core) | 8 GB 1600MHz DDR3 | APPLE SSD TS128E | Mac OS 10.8 | 22.070482s / 20.853430s | 26.841s / 25.203s | git commit [566a2eb](https://github.com/BradnerLab/pipeline/tree/566a2eb86a5a2224780a666d60bef26fc7f66bc2)
 
 
 Tests results are from the following command.  The .bam file and and ucsc_chromSize.txt file can be downloaded here (TODO: ask Charles if he knows of a .bam file and ucsc_chromSize.txt freely downloadable, and provide links).
