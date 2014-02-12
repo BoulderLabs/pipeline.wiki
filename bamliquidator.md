@@ -1,8 +1,8 @@
 > [Overview](#Overview)  
 > [Install](#Install)  
 > [Usage](#Usage)  
-> [Performance](#Performance) 
-> [Developers](#Developers)
+> [Performance](#Performance)  
+> [Developers](#Developers)  
 
 ![Bam Liquidator Table and Plot](http://jdimatteo.github.io/images/BamLiquidatorTableAndPlot.png)
 
@@ -112,11 +112,18 @@ $
 <a name="Performance"/>
 # Performance
 
-dog | bird | cat
-----|------|----
-foo | foo  | foo
-bar | bar  | bar
-baz | baz  | baz
+CPU                      | Memory            | Harddisk         | OS          | Liquidation (cold/warmed) | Batch (cold/warmed)  |Notes
+-------------------------|-------------------|------------------|-------------|-------------|---------|----
+2GHz Core i7 (dual core) | 8 GB 1600MHz DDR3 | APPLE SSD TS128E | Mac OS 10.8 | 22.070482s/20.853430s | 26.841s/25.203s | git commit 566a2eb86a5a2224780a666d60bef26fc7f66bc2
+
+
+Tests results are from the following command.  The .bam file and and ucsc_chromSize.txt file can be downloaded here (TODO: ask Charles if he knows of a .bam file and ucsc_chromSize.txt freely downloadable, and provide links).
+
+```
+time python bamliquidator_batch.py ../copied_from_tod/ucsc_chromSize.txt ../copied_from_tod/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam
+```
+
+The batch time is the real time reported by the time command, and the liquidation time is the time reported in the output formatted like "Liquidation completed in 22.070482 seconds".  The first time is from a cold run, and the second time is from a consecutive run which probably utilizes a file system cache in RAM.  To ensure the cold run is really cold, execute with a clean boot of the computer or on Linux [clear the cache](http://www.linuxinsight.com/proc_sys_vm_drop_caches.html) by running `sync` followed by `echo 3 > /proc/sys/vm/drop_caches` .
 
 <a name="Developers"/>
 # Developers
