@@ -141,28 +141,28 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 #### Developer Getting Started Check List
 1. install dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
-        * install dependencies under [Install](#Install)
+        * install dependencies under [Install](#Install), then install these:
         ````
 sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev clang-3.4 libc++-dev
         ````
     * Ubuntu 12.04 LTS
-        1. dependencies in default apt repo:
+        * dependencies in default apt repo:
         ````
 sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip
         ````
-        2. install clang:
+        * install clang:
         ````
 sudo apt-get install python-software-properties
 sudo add-apt-repository ppa:nmi/llvm-3.3
 sudo apt-get update
 sudo apt-get install clang-3.3
         ````
-        3. install libc++
+        * install libc++
             * review instructions at http://libcxx.llvm.org/ , but the following worked for me:
             ````
 jdm@tod:~/Downloads$ svn co http://llvm.org/svn/llvm-project/libcxx/trunk libcxx
 jdm@tod:~/Downloads$ mkdir libcxx-build; cd libcxx-build
-jdm@tod:~/Downloads/libcxx-build$ CC=clang CXX=clang++ cmake -G "Unix Makefiles" -DLIBCXX_CXX_ABI=libstdc++ -DLIBCXX_LIBSUPCXX_INCLUDE_PATHS="/usr/include/c++/4.6/;/usr/include/c++/4.6/x86_64-linux-gnu/" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local/libcxx ../libcxx
+jdm@tod:~/Downloads/libcxx-build$ CC=clang CXX=clang++ cmake -G "Unix Makefiles" -DLIBCXX_CXX_ABI=libstdc++ -DLIBCXX_LIBSUPCXX_INCLUDE_PATHS="/usr/include/c++/4.6/;/usr/include/c++/4.6/x86_64-linux-gnu/" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ../libcxx
 jdm@tod:~/Downloads/libcxx-build$ make
 jdm@tod:~/Downloads/libcxx-build$ sudo make install
             ````
