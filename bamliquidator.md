@@ -6,7 +6,7 @@
     * [flattener.py](#flattener)
 * [Performance](#Performance)  
 * [Developers](#Developers)
-    * [getting started check list](#Check-List)
+    * [getting started check list](#check-list)
     * [program components](#components)
 
 ![Bam Liquidator Table and Plot](http://jdimatteo.github.io/images/BamLiquidatorTableAndPlot.png)
@@ -186,7 +186,7 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 * additional contributors are welcome, please see [Collaboration Workflow](Collaboration-Workflow)
 * source code is available under [The MIT License](http://opensource.org/licenses/MIT): https://github.com/BradnerLab/pipeline
 
-<a name="Check-List"/>
+<a name="check-list"/>
 #### Developer Getting Started Check List
 1. install dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
@@ -252,6 +252,7 @@ $ ../bamliquidator
 $ 
 ```
 
+<a name="components"/>
 #### Program Components
 
 ![bamliquidator_batch_sequence.png](http://jdimatteo.github.io/images/bamliquidator_batch_sequence.png)
