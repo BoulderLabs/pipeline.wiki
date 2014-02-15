@@ -14,7 +14,7 @@
     * a BAM file is a binary sequence alignment map -- see [SAMtools](http://samtools.sourceforge.net/) for more info
     * the read counts and summaries are stored in HDF5 format where they can be efficiently read via Python [PyTables](http://www.pytables.org) or the [HDF5 C apis](www.hdfgroup.org/HDF5/)
         * the HDF5 files can be viewed directly with the cross platform tool [HDFView](http://www.hdfgroup.org/products/java/hdf-java-html/hdfview/)
-        * a simple [flattener.py](#flattener.py) script is included to create tab delimited text files from the hdf5
+        * a simple [flattener.py](#flattener) script is included to create tab delimited text files from the hdf5
 * there is also a command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
 
 <a name="Install"/>
@@ -112,7 +112,7 @@ $
 ```
 (TODO: add examples with summary points > 1, and explain what extension length does)
 
-#### flattener.py
+#### flattener
 * flattener.py is run from the command line with required positional arguments, e.g.
 ```
 $ python flattener.py sorted_summary ../output/normalized_counts.h5 ../output
