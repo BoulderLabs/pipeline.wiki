@@ -1,8 +1,13 @@
-> [Overview](#Overview)  
-> [Install](#Install)  
-> [Usage](#Usage)  
-> [Performance](#Performance)  
-> [Developers](#Developers)  
+* [Overview](#Overview)  
+* [Install](#Install)  
+* [Usage](#Usage)
+    * [bamliquidator_batch.py](#bamliquidator_batch)
+    * [bamliquidator](#bamliquidator)
+    * [flattener.py](#flattener)
+* [Performance](#Performance)  
+* [Developers](#Developers)
+    * [getting started check list](#Check-List)
+    * [program components](#components)
 
 ![Bam Liquidator Table and Plot](http://jdimatteo.github.io/images/BamLiquidatorTableAndPlot.png)
 
@@ -33,6 +38,7 @@ sudo pip install six --upgrade
 
 <a name="Usage"/>
 # Usage
+<a name="bamliquidator_batch>
 #### bamliquidator_batch.py
 * bamliquidator_batch.py is run from the command line with required positional arguments, e.g.
     * `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/annotations/ucsc_chromSize.txt /grail/bam/hg18/kbm7/`
