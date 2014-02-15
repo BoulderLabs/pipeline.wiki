@@ -38,7 +38,7 @@ sudo pip install six --upgrade
 
 <a name="Usage"/>
 # Usage
-<a name="bamliquidator_batch>
+<a name="bamliquidator_batch">
 #### bamliquidator_batch.py
 * bamliquidator_batch.py is run from the command line with required positional arguments, e.g.
     * `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/annotations/ucsc_chromSize.txt /grail/bam/hg18/kbm7/`
