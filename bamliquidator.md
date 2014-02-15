@@ -112,7 +112,8 @@ $
 ```
 (TODO: add examples with summary points > 1, and explain what extension length does)
 
-#### flattener
+<a name="flattener"/>
+#### flattener.py
 * flattener.py is run from the command line with required positional arguments, e.g.
 ```
 $ python flattener.py sorted_summary ../output/normalized_counts.h5 ../output
