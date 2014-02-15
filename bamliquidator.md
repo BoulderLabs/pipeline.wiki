@@ -120,7 +120,7 @@ $
 
 <a name="flattener"/>
 #### flattener.py
-* flattener.py is run from the command line with required positional arguments, e.g.
+* flattener.py writes hdf5 files to text files and is run from the command line with required positional arguments, e.g.
 ```
 $ python flattener.py sorted_summary ../output/normalized_counts.h5 ../output
 $ head ../output/chr1.tab
