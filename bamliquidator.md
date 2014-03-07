@@ -43,7 +43,7 @@ sudo pip install six --upgrade
 # Usage
 <a name="bamliquidator_batch">
 #### bamliquidator_batch.py
-* bamliquidator_batch.py is run from the command line with required positional arguments, e.g.
+* bamliquidator_batch.py processes a single .bam file or a directory of bam files, e.g.
 ```
 jdm@tod:~/pipeline2$ time python bamliquidator_batch.py /grail/bam/hg18/kbm7/
 Liquidating /grail/bam/hg18/kbm7/L228_163_KBM7_H3K27AC.hg18.bwt.sorted.bam (file 1 of 3, 09:31:55)
@@ -73,22 +73,19 @@ jdm@tod:~/pipeline2$
 * run `python bamliquidator_batch.py --help` for the latest documentation, but here is a snapshot:
 ```
 $ python bamliquidator_batch.py --help
+jd-mba:pipeline jdimatteo$ ./bamliquidator_batch.py --help
 usage: bamliquidator_batch.py [-h] [--output_directory OUTPUT_DIRECTORY]
-                              [--bin_counts_file BIN_COUNTS_FILE]
+                              [--counts_file COUNTS_FILE]
                               [--bin_size BIN_SIZE]
-                              ucsc_chrom_sizes bam_file_path
+                              [--regions_file REGIONS_FILE]
+                              bam_file_path
 
-Count the number of base pair reads in each bin of each chromosome in the bam
-file(s) at the given directory, and then normalize, plot, and summarize the
+Count the number of base pair reads in each bin or region in the bam file(s)
+at the given directory, and then normalize, plot bins, and summarize the
 counts in the output directory. For additional help, please see
 https://github.com/BradnerLab/pipeline/wiki
 
 positional arguments:
-  ucsc_chrom_sizes      Tab delimited text file with the first column naming
-                        the chromosome (e.g. chr1), the third column naming
-                        the genome type (e.g. mm8), and the fifth column
-                        naming the number of base pairs in the reference
-                        chromosome.
   bam_file_path         The directory to recursively search for .bam files for
                         counting. Every .bam file must have a corresponding
                         .bai file at the same location. To count just a single
@@ -99,14 +96,13 @@ positional arguments:
                         directory are grouped together for plotting. Plots use
                         normalized counts, such that all .bam files in the
                         same directory have bin counts that add up to 1 for
-                        each chromosome. The .bam file name is also required
-                        to contain the genome type so that the corresponding
-                        entries in the ucsc_chrom_sizes file can be used. If
-                        your .bam files are not in this directory format,
-                        please consider creating a directory of sym links to
-                        your actual .bam and .bai files. If the .bam file
-                        already has 1 or more reads in the HDF5 counts file,
-                        then that .bam file is skipped.
+                        each chromosome. If your .bam files are not in this
+                        directory format, please consider creating a directory
+                        of sym links to your actual .bam and .bai files. If
+                        the .bam file already has 1 or more reads in the HDF5
+                        counts file, then that .bam file is skipped from
+                        liquidation, but is still included in normalization,
+                        plotting, and summaries.
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -114,13 +110,17 @@ optional arguments:
                         Directory to create and output the h5 and/or html
                         files to (aborts if already exists). Default is
                         "./output".
-  --bin_counts_file BIN_COUNTS_FILE
+  --counts_file COUNTS_FILE
                         HDF5 counts file from a prior run to be appended to.
                         If unspecified, defaults to creating a new file
-                        "bin_counts.h5" in the output directory.
+                        "counts.h5" in the output directory.
   --bin_size BIN_SIZE   Number of base pairs in each bin -- the smaller the
                         bin size the longer the runtime and the larger the
-                        data files (default is 100000).
+                        data files (default is 100000). This argument is
+                        ignored if regions are provided.
+  --regions_file REGIONS_FILE
+                        a region file in either .gff or .bed format
+jd-mba:pipeline jdimatteo$ 
 ```
 
 #### bamliquidator
