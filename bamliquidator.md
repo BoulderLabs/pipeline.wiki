@@ -23,9 +23,9 @@
 * there is also a command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
 
 <a name="Install"/>
-# Install
+# Ubuntu 13.10 Install Instructions
 1. install dependencies
-    * e.g. on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
+    * on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
     ````
 sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables
 sudo pip install bokeh
@@ -35,6 +35,8 @@ sudo pip install six --upgrade
     * e.g. `wget http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz`
 3. uncompress
     * `tar -xzf bamliquidator_201402090142.tar.gz`
+# Ubuntu 12.04LTS Install Instrucitons
+* At this time, [please follow the developer instructions to download and build from git directly](#check-list)
 
 <a name="Usage"/>
 # Usage
