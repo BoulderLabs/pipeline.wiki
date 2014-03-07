@@ -44,6 +44,29 @@ sudo pip install six --upgrade
 <a name="bamliquidator_batch">
 #### bamliquidator_batch.py
 * bamliquidator_batch.py is run from the command line with required positional arguments, e.g.
+```
+jdm@tod:~/pipeline2$ time python bamliquidator_batch.py /grail/bam/hg18/kbm7/
+Liquidating /grail/bam/hg18/kbm7/L228_163_KBM7_H3K27AC.hg18.bwt.sorted.bam (file 1 of 3, 09:31:55)
+Liquidation completed in 26.916585 seconds
+Liquidating /grail/bam/hg18/kbm7/L228_160_KBM7_H3K4ME3.hg18.bwt.sorted.bam (file 2 of 3, 09:32:22)
+Liquidation completed in 23.846661 seconds
+Liquidating /grail/bam/hg18/kbm7/L228_164_KBM7_WCE.hg18.bwt.sorted.bam (file 3 of 3, 09:32:46)
+Liquidation completed in 26.300285 seconds
+cell_types = ['kbm7']
+Normalizing and calculating percentiles for cell type kbm7
+Indexing normalized counts
+Plotting
+Summarizing
+
+real    1m24.177s
+user    6m8.179s
+sys     0m45.723s
+jdm@tod:~/pipeline2$ ls output
+chr10.html  chr13.html  chr16.html  chr19.html  chr21.html  chr3.html  chr6.html  chr9.html  normalized_counts.h5
+chr11.html  chr14.html  chr17.html  chr1.html   chr22.html  chr4.html  chr7.html  chrX.html  summary.html
+chr12.html  chr15.html  chr18.html  chr20.html  chr2.html   chr5.html  chr8.html  counts.h5
+jdm@tod:~/pipeline2$ 
+```
     * `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/bam/hg18/kbm7/`
     * [full example with output and generated files](bamliquidator_batch_full_example_1)
 * there are several optional arguments
