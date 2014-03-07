@@ -23,7 +23,10 @@
 * there is also a command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
 
 <a name="Install"/>
-# Ubuntu 13.10 Install Instructions
+# Install Instructions
+
+The below instructions assume Ubuntu 13.10.  To install on Mac OS X or Ubuntu 12.04 LTS, [please instead follow the developer instructions to download and build from git directly](#check-list).
+
 1. install dependencies
     * on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
     ````
@@ -35,15 +38,13 @@ sudo pip install six --upgrade
     * e.g. `wget http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz`
 3. uncompress
     * `tar -xzf bamliquidator_201402090142.tar.gz`
-# Ubuntu 12.04LTS Install Instrucitons
-* At this time, [please follow the developer instructions to download and build from git directly](#check-list)
 
 <a name="Usage"/>
 # Usage
 <a name="bamliquidator_batch">
 #### bamliquidator_batch.py
 * bamliquidator_batch.py is run from the command line with required positional arguments, e.g.
-    * `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/annotations/ucsc_chromSize.txt /grail/bam/hg18/kbm7/`
+    * `jdm@tod:~/pipeline$ python bamliquidator_batch.py /grail/bam/hg18/kbm7/`
     * [full example with output and generated files](bamliquidator_batch_full_example_1)
 * there are several optional arguments
 * run `python bamliquidator_batch.py --help` for the latest documentation, but here is a snapshot:
