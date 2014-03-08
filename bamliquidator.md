@@ -67,8 +67,7 @@ chr11.html  chr14.html  chr17.html  chr1.html   chr22.html  chr4.html  chr7.html
 chr12.html  chr15.html  chr18.html  chr20.html  chr2.html   chr5.html  chr8.html  counts.h5
 jdm@tod:~/pipeline2$ 
 ```
-* there are several optional arguments
-* run `python bamliquidator_batch.py --help` for the latest documentation, but here is a snapshot:
+* run `python bamliquidator_batch.py --help` for the latest documentation, including optional arguments, but here is a snapshot:
 ```
 $ python bamliquidator_batch.py --help
 jd-mba:pipeline jdimatteo$ ./bamliquidator_batch.py --help
