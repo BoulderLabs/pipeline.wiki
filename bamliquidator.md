@@ -30,7 +30,7 @@ THIS DOWNLOAD IS OUTDATED -- PLEASE INSTEAD [FOLLOW THE DEVELOPER INSTRUCTIONS T
 1. install dependencies
     * on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
     ````
-sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables
+sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables samtools
 sudo pip install six --upgrade
 sudo pip install bokeh
     ````
