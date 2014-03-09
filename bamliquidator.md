@@ -221,7 +221,7 @@ sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-pe
     * Ubuntu 12.04 LTS
         * dependencies in default apt repo:
         ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip subversion python-software-properties cmake
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip subversion python-software-properties cmake samtools
         ````
         * install clang:
         ````
@@ -241,7 +241,11 @@ jdm@tod:~/Downloads/libcxx-build$ sudo make install
         4. install bokeh
              * `sudo pip install six --upgrade`
              * `sudo pip install bokeh==0.4`
-                 * I specified version 0.4 here, since the default latest version install seems broken with Ubuntu 12.04 LTS at the time of this writing (0.4.1) 
+                 * I specified version 0.4 here, since the default latest version install seems broken with Ubuntu 12.04 LTS at the time of this writing (0.4.1)
+        5. upgrade to pytables 3 or later
+             * `sudo pip install --upgrade numexpr`
+             * `sudo pip install --upgrade cython`
+             * `sudo pip install --upgrade tables`
     * Mac OS X (10.8 or later)
         * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities for clang and libc++
             * to install the command line utilities, go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
