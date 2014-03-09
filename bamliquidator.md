@@ -25,7 +25,7 @@
 <a name="Install"/>
 # Install Instructions
 
-The below instructions assume Ubuntu 13.10.  To install on Mac OS X or Ubuntu 12.04 LTS, [please instead follow the developer instructions to download and build from git directly](#check-list).
+THIS DOWNLOAD IS OUTDATED -- PLEASE INSTEAD [FOLLOW THE DEVELOPER INSTRUCTIONS TO BUILD FROM SOURCE](#check-list).
 
 1. install dependencies
     * on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
