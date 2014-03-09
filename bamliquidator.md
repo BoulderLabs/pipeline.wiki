@@ -221,11 +221,10 @@ sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-pe
     * Ubuntu 12.04 LTS
         * dependencies in default apt repo:
         ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip subversion python-software-properties
         ````
         * install clang:
         ````
-sudo apt-get install python-software-properties
 sudo add-apt-repository ppa:nmi/llvm-3.3
 sudo apt-get update
 sudo apt-get install clang-3.3
