@@ -253,7 +253,7 @@ jdm@tod:~/Downloads/libcxx-build$ sudo make install
                 * this is so that the sam.h can be found in a default search path in the same directory "samtools" as setup by the Ubuntu package libbam-dev
 2. checkout, build the code, and verify runs
 ```
-$ git clone -b hot-spots git@github.com:BradnerLab/pipeline.git # todo: remove hot-spots branch after reintegrated
+$ git clone -b hot-spots https://github.com/BradnerLab/pipeline.git # todo: remove hot-spots branch after reintegrated
 $ cd pipeline/bamliquidator_internal
 $ make
 $ ./bamliquidator_batch 
