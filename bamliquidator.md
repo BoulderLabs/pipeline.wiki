@@ -31,8 +31,8 @@ THIS DOWNLOAD IS OUTDATED -- PLEASE INSTEAD [FOLLOW THE DEVELOPER INSTRUCTIONS T
     * on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
     ````
 sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables
-sudo pip install bokeh
 sudo pip install six --upgrade
+sudo pip install bokeh
     ````
 2. [download the latest release](http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz)
     * e.g. `wget http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz`
