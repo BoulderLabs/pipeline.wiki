@@ -256,24 +256,20 @@ jdm@tod:~/Downloads/libcxx-build$ sudo make install
 $ git clone -b hot-spots https://github.com/BradnerLab/pipeline.git # todo: remove hot-spots branch after reintegrated
 $ cd pipeline/bamliquidator_internal
 $ make
-$ ./bamliquidator_batch 
-usage: ./bamliquidator_batch cell_type bin_size ucsc_chrom_size_path bam_file_path hdf5_file
+$ ./bamliquidator_bins 
+usage: ./bamliquidator_bins cell_type bin_size bam_file hdf5_file chr1 lenght1 ... 
 
-e.g. ./bamliquidator_batch mm1s 100000 /grail/annotations/ucsc_chromSize.txt
-      /ifs/labs/bradner/bam/hg18/mm1s/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam
-
+e.g. ./bamliquidator_bins mm1s 100000 /ifs/hg18/mm1s/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam chr1 247249719 chr2 242951149 chr3 199501827
 note that this application is intended to be run from bamliquidator_batch.py -- see
 https://github.com/BradnerLab/pipeline/wiki for more information
-$ ../bamliquidator
-[ bamliquidator ] output to stdout
-1. bam file (.bai file has to be at same location)
-2. chromosome
-3. start
-4. stop
-5. strand +/-, use dot (.) for both strands
-6. number of summary points
-7. extension length
-
+$ cd ../
+$ ./bamliquidator_batch.py 
+usage: bamliquidator_batch.py [-h] [--output_directory OUTPUT_DIRECTORY]
+                              [--counts_file COUNTS_FILE]
+                              [--bin_size BIN_SIZE]
+                              [--regions_file REGIONS_FILE]
+                              bam_file_path
+bamliquidator_batch.py: error: too few arguments
 $ 
 ```
 
