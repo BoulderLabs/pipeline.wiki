@@ -30,7 +30,7 @@ THIS DOWNLOAD IS OUTDATED -- PLEASE INSTEAD [FOLLOW THE DEVELOPER INSTRUCTIONS T
 1. install dependencies
     * on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
     ````
-sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables samtools
+sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables samtools libtbb2
 sudo pip install six --upgrade
 sudo pip install bokeh
     ````
@@ -216,12 +216,12 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
     * Ubuntu 13.10 or later
         * install dependencies under [Install](#Install), then install these:
         ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev clang-3.4 libc++-dev
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev clang-3.4 libc++-dev libtbb-dev
         ````
     * Ubuntu 12.04 LTS
         * dependencies in default apt repo:
         ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip subversion python-software-properties cmake samtools
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip subversion python-software-properties cmake samtools libtbb-dev
         ````
         * install clang:
         ````
