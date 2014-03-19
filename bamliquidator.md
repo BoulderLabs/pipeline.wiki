@@ -205,8 +205,8 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 
 <a name="Developers"/>
 # Developers
-* bamliquidator was originally developed by Xin Zhong in the laboratory of Ting Wang at Washington University St, and is currently being maintained by John DiMatteo
-* bamliquidator_batch.py/bamliquidator_bins/bamliquidator_regions were developed by John DiMatteo under the direction of Charles Lin (laboratory of James Bradner, Dana-Farber Cancer Institute)
+* bamliquidator was originally developed by Xin Zhong in the laboratory of Ting Wang at Washington University St
+* bamliquidator_batch.py/bamliquidator_bins/bamliquidator_regions are developed/maintained by John DiMatteo under the direction of Charles Lin (laboratory of James Bradner, Dana-Farber Cancer Institute), and John is also currently enhancing/maintaining bamliquidator
 * additional contributors are welcome, please see [Collaboration Workflow](Collaboration-Workflow)
 * source code is available under [The MIT License](http://opensource.org/licenses/MIT): https://github.com/BradnerLab/pipeline
 
