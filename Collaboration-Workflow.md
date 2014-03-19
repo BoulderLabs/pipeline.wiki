@@ -17,15 +17,8 @@ Bar will update hello.py, and Foo will code review it.
     * e.g. Bar [creates a branch](https://github.com/blog/1377-create-and-delete-branches)
     * ![CreateBranch.png](http://jdimatteo.github.io/images/CreateBranch.png)
 3. objective completed in branch
-    * clone the branch
-```none
-$ git clone -b greet-user https://github.com/FooBar11112222/HelloWorld.git
-```
-    * develop code, pushing regularly to branch
-```none
-$ git commit -a -m "Added name prompt, for #1"
-$ git push
-```
+    * clone the branch, e.g. `$ git clone -b greet-user https://github.com/FooBar11112222/HelloWorld.git`
+    * develop code, pushing regularly to branch, e.g. `$ git commit -a -m "Added name prompt, for #1"; git push`
         * note that if you [mention](https://github.com/blog/957-introducing-issue-mentions) the issue number followed by a # in the commit message like above, a comment will automatically be added to the issue with a link to the commit
     * add test plan, verify test plan passing
     * ![TestPlanAdded.png](http://jdimatteo.github.io/images/TestPlanAdded.png)
