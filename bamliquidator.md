@@ -19,7 +19,7 @@
     * a BAM file is a binary sequence alignment map -- see [SAMtools](http://samtools.sourceforge.net/) for more info
     * the read counts and summaries are stored in HDF5 format where they can be efficiently read via Python [PyTables](http://www.pytables.org) or the [HDF5 C apis](www.hdfgroup.org/HDF5/)
         * the HDF5 files can be viewed directly with the cross platform tool [HDFView](http://www.hdfgroup.org/products/java/hdf-java-html/hdfview/)
-        * a simple [flattener.py](#flattener) script is included to create tab delimited text files from the hdf5
+        * there is an option to output the data in tab delimited text files as well
 * there is also a command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
 
 <a name="Install"/>
@@ -45,36 +45,36 @@ sudo pip install bokeh
 #### bamliquidator_batch.py
 * bamliquidator_batch.py processes a single .bam file or a directory of bam files, e.g.
 ```
-$ time python bamliquidator_batch.py /grail/bam/hg18/kbm7/
-Liquidating /grail/bam/hg18/kbm7/L228_163_KBM7_H3K27AC.hg18.bwt.sorted.bam (file 1 of 3, 00:29:05)
-Liquidation completed: 18.565122 seconds, 46449274 reads, 2.477764 millions of reads per second
-Liquidating /grail/bam/hg18/kbm7/L228_160_KBM7_H3K4ME3.hg18.bwt.sorted.bam (file 2 of 3, 00:29:24)
-Liquidation completed: 17.285284 seconds, 45453784 reads, 2.603371 millions of reads per second
-Liquidating /grail/bam/hg18/kbm7/L228_164_KBM7_WCE.hg18.bwt.sorted.bam (file 3 of 3, 00:29:41)
-Liquidation completed: 16.219755 seconds, 45257873 reads, 2.774395 millions of reads per second
-cell_types = ['kbm7']
-Normalizing and calculating percentiles for cell type kbm7
+$ time python bamliquidator_batch.py bam_links/
+Liquidating bam_links/lymphoblastoid/20131015_219_hg19.sorted.bam (file 1 of 4, 00:49:23)
+Liquidation completed: 65.053739 seconds, 358319644 reads, 5.503143 millions of reads per second
+Liquidating bam_links/lymphoblastoid/20131015_218_hg19.sorted.bam (file 2 of 4, 00:50:28)
+Liquidation completed: 12.340962 seconds, 43711127 reads, 3.484331 millions of reads per second
+Liquidating bam_links/t-cell/20131015_228_hg19.sorted.bam (file 3 of 4, 00:50:41)
+Liquidation completed: 5.978704 seconds, 18544241 reads, 3.010686 millions of reads per second
+Liquidating bam_links/t-cell/20131015_226_hg19.sorted.bam (file 4 of 4, 00:50:47)
+Liquidation completed: 2.951068 seconds, 14940964 reads, 4.744045 millions of reads per second
+Cell Types: t-cell, lymphoblastoid
+Normalizing and calculating percentiles for cell type t-cell
+Normalizing and calculating percentiles for cell type lymphoblastoid
 Indexing normalized counts
 Plotting
 Summarizing
 
-real    0m58.950s
-user    7m20.928s
-sys     3m50.306s
+real    1m37.576s
+user    11m36.252s
+sys     2m18.897s
 $ ls output
-chr10.html  chr13.html  chr16.html  chr19.html  chr21.html  chr3.html  chr6.html  chr9.html  normalized_counts.h5
-chr11.html  chr14.html  chr17.html  chr1.html   chr22.html  chr4.html  chr7.html  chrX.html  summary.html
+chr10.html  chr13.html  chr16.html  chr19.html  chr21.html  chr3.html  chr6.html  chr9.html  summary.html
+chr11.html  chr14.html  chr17.html  chr1.html   chr22.html  chr4.html  chr7.html  chrX.html
 chr12.html  chr15.html  chr18.html  chr20.html  chr2.html   chr5.html  chr8.html  counts.h5
 $ 
 ```
 * run `python bamliquidator_batch.py --help` for the latest documentation, including optional arguments, but here is a snapshot:
 ```
 $ python bamliquidator_batch.py --help
-jd-mba:pipeline jdimatteo$ ./bamliquidator_batch.py --help
-usage: bamliquidator_batch.py [-h] [--output_directory OUTPUT_DIRECTORY]
-                              [--counts_file COUNTS_FILE]
-                              [--bin_size BIN_SIZE]
-                              [--regions_file REGIONS_FILE]
+usage: bamliquidator_batch.py [-h] [-o OUTPUT_DIRECTORY] [-c COUNTS_FILE]
+                              [-b BIN_SIZE] [-r REGIONS_FILE] [-f]
                               bam_file_path
 
 Count the number of base pair reads in each bin or region in the bam file(s)
@@ -103,21 +103,29 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  --output_directory OUTPUT_DIRECTORY
+  -o OUTPUT_DIRECTORY, --output_directory OUTPUT_DIRECTORY
                         Directory to create and output the h5 and/or html
                         files to (aborts if already exists). Default is
                         "./output".
-  --counts_file COUNTS_FILE
+  -c COUNTS_FILE, --counts_file COUNTS_FILE
                         HDF5 counts file from a prior run to be appended to.
                         If unspecified, defaults to creating a new file
                         "counts.h5" in the output directory.
-  --bin_size BIN_SIZE   Number of base pairs in each bin -- the smaller the
+  -b BIN_SIZE, --bin_size BIN_SIZE
+                        Number of base pairs in each bin -- the smaller the
                         bin size the longer the runtime and the larger the
                         data files (default is 100000). This argument is
                         ignored if regions are provided.
-  --regions_file REGIONS_FILE
+  -r REGIONS_FILE, --regions_file REGIONS_FILE
                         a region file in either .gff or .bed format
-jd-mba:pipeline jdimatteo$ 
+  -f, --flatten         flatten all HDF5 tables into tab delimited text files
+                        in the output directory, one for each chromosome (note
+                        that HDF5 files can be efficiently queried and used
+                        directly -- e.g. please see http://www.pytables.org/
+                        for easy to use Python APIs and
+                        http://www.hdfgroup.org/products/java/hdf-java-
+                        html/hdfview/ for an easy to use GUI for browsing HDF5
+                        files
 ```
 
 #### bamliquidator
@@ -143,26 +151,28 @@ $
 
 <a name="flattener"/>
 #### flattener.py
-* flattener.py writes hdf5 files to text files and is run from the command line with required positional arguments, e.g.
+* flattener writes hdf5 files to text files
+* flattener is either run via the --flatten argument of bamliquidator_batch.py, or directly via flattener.py
+* for example:
 ```
-$ python flattener.py sorted_summary ../output/normalized_counts.h5 ../output
-$ head ../output/chr1.tab
+$ python flattener.py --table sorted_summary ../output/counts.h5 ../output
+$ head ../output/sorted_summary_chr1.tab
 bin_number	avg_cell_type_percentile	cell_types_gte_95th_percentile	cell_types_lt_95th_percentile	lines_gte_95th_percentile	lines_lt_95th_percentile	cell_types_gte_5th_percentile	cell_types_lt_5th_percentile	lines_gte_5th_percentile	lines_lt_5th_percentile
-1544	100.0	1	0	1	0	1	0	1	0
-916	99.959546925566343	1	0	1	0	1	0	1	0
-2295	99.919093851132686	1	0	1	0	1	0	1	0
-1654	99.878640776699029	1	0	1	0	1	0	1	0
-1211	99.838187702265373	1	0	1	0	1	0	1	0
-160	99.797734627831716	1	0	1	0	1	0	1	0
-322	99.757281553398059	1	0	1	0	1	0	1	0
-168	99.716828478964402	1	0	1	0	1	0	1	0
-2263	99.676375404530745	1	0	1	0	1	0	1	0
+1498	99.986831275720164	1	0	1	0	1	0	1	0
+2032	99.963786008230443	1	0	1	0	1	0	1	0
+1549	99.957201646090539	1	0	1	0	1	0	1	0
+1214	99.944032921810702	1	0	1	0	1	0	1	0
+1561	99.848559670781896	1	0	1	0	1	0	1	0
+2287	99.809053497942386	1	0	1	0	1	0	1	0
+1181	99.753086419753089	1	0	1	0	1	0	1	0
+1559	99.703703703703709	1	0	1	0	1	0	1	0
+1564	99.683950617283941	1	0	1	0	1	0	1	0
 ```
 * flattener.py is in the bamliquidator_internal directory
 * flattener.py usage is described with the --help argument:
 ```
 $ python flattener.py --help
-usage: flattener.py [-h] table h5_file output_directory
+usage: flattener.py [-h] [-t TABLE] h5_file output_directory
 
 Writes bamliquidator_batch.py hdf5 tables into tab delimited text files, one
 for each chromosome. Note that this is provided as a convenience, but it is
@@ -173,15 +183,18 @@ html/hdfview/ for an easy to use GUI for browsing HDF5 files. For more info,
 please see https://github.com/BradnerLab/pipeline/wiki/bamliquidator .
 
 positional arguments:
-  table             the table to write to hdf5, e.g. "counts" for
-                    bin_counts.h5, or one of the following for
-                    normalized_counts.h5: "normalized_counts",
-                    "sorted_summary", or "summary"
-  h5_file           the hdf5 file generated by bamliquidator_batch.py
-  output_directory  directory to store the tab files (must already exist)
+  h5_file               the hdf5 file generated by bamliquidator_batch.py
+  output_directory      directory to store the tab files (must already exist)
 
 optional arguments:
-  -h, --help        show this help message and exit
+  -h, --help            show this help message and exit
+  -t TABLE, --table TABLE
+                        the table to write to hdf5, e.g. "region_counts" for a
+                        regions counts.h5 file, or one of the following for a
+                        uniform bins counts.h5 file: "bin_counts",
+                        "normalized_counts", "sorted_summary", or "summary".
+                        If none specified flattens every table in the h5 file,
+                        using the name name as a file prefix.
 ```
 
 <a name="Performance"/>
@@ -296,8 +309,7 @@ The components of bamliquidator can all be used independently, but are run toget
     3. runs bamliquidator_internal/bamliquidator_batch executable on each .bam file (see python function liquidate), storing the results in the counts.h5 file
     4. calls the normalize_plot_and_summarize module
 3. [normalize_plot_and_summarize.py](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/normalize_plot_and_summarize.py): the post-processing of the bin counts
-    * normalized counts, percentiles, and summaries are calculated and stored in hdf5 tables in the file
-"normalized_counts.h5".
+    * normalized counts, percentiles, and summaries are calculated and stored in hdf5 tables in the counts.h5 file
     * plots are stored in .html files
 
 TODO: update these component links to use master after hot-spots is reintegrated
