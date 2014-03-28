@@ -48,28 +48,32 @@ sudo pip install bokeh
 * bamliquidator_batch.py processes a single .bam file or a directory of bam files, e.g.
 ```
 $ time python bamliquidator_batch.py bam_links/
-Liquidating bam_links/lymphoblastoid/20131015_219_hg19.sorted.bam (file 1 of 4, 00:49:23)
-Liquidation completed: 65.053739 seconds, 358319644 reads, 5.503143 millions of reads per second
-Liquidating bam_links/lymphoblastoid/20131015_218_hg19.sorted.bam (file 2 of 4, 00:50:28)
-Liquidation completed: 12.340962 seconds, 43711127 reads, 3.484331 millions of reads per second
-Liquidating bam_links/t-cell/20131015_228_hg19.sorted.bam (file 3 of 4, 00:50:41)
-Liquidation completed: 5.978704 seconds, 18544241 reads, 3.010686 millions of reads per second
-Liquidating bam_links/t-cell/20131015_226_hg19.sorted.bam (file 4 of 4, 00:50:47)
-Liquidation completed: 2.951068 seconds, 14940964 reads, 4.744045 millions of reads per second
+Liquidating ./links/lymphoblastoid/20131015_219_hg19.sorted.bam (file 1 of 4, 08:38:51)
+Liquidation completed: 215.680825 seconds, 358319644 reads, 1.659860 millions of reads per second
+Liquidating ./links/lymphoblastoid/20131015_218_hg19.sorted.bam (file 2 of 4, 08:42:26)
+Liquidation completed: 15.018277 seconds, 43711127 reads, 2.863178 millions of reads per second
+Liquidating ./links/t-cell/20131015_228_hg19.sorted.bam (file 3 of 4, 08:42:41)
+Liquidation completed: 7.148917 seconds, 18544241 reads, 2.517864 millions of reads per second
+Liquidating ./links/t-cell/20131015_226_hg19.sorted.bam (file 4 of 4, 08:42:49)
+Liquidation completed: 10.779686 seconds, 14940964 reads, 1.298739 millions of reads per second
 Cell Types: t-cell, lymphoblastoid
 Normalizing and calculating percentiles for cell type t-cell
 Normalizing and calculating percentiles for cell type lymphoblastoid
 Indexing normalized counts
 Plotting
+-- skipping plotting chrM because not enough bins (only 1)
+-- skipping plotting chrM because not enough bins (only 1)
 Summarizing
+Emailing hardware info and performance measurements for tracking
+Emailing took 9.504616 seconds
 
-real    1m37.576s
-user    11m36.252s
-sys     2m18.897s
+real    4m29.528s
+user    15m31.558s
+sys     3m9.160s
 $ ls output
-chr10.html  chr13.html  chr16.html  chr19.html  chr21.html  chr3.html  chr6.html  chr9.html  summary.html
-chr11.html  chr14.html  chr17.html  chr1.html   chr22.html  chr4.html  chr7.html  chrX.html
-chr12.html  chr15.html  chr18.html  chr20.html  chr2.html   chr5.html  chr8.html  counts.h5
+chr10.html  chr13.html  chr16.html  chr19.html  chr21.html  chr3.html  chr6.html  chr9.html  chrY.html
+chr11.html  chr14.html  chr17.html  chr1.html   chr22.html  chr4.html  chr7.html  chrM.html  counts.h5
+chr12.html  chr15.html  chr18.html  chr20.html  chr2.html   chr5.html  chr8.html  chrX.html  summary.html
 $ 
 ```
 * run `python bamliquidator_batch.py --help` for the latest documentation, including optional arguments, but here is a snapshot:
