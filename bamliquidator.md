@@ -21,6 +21,8 @@
         * the HDF5 files can be viewed directly with the cross platform tool [HDFView](http://www.hdfgroup.org/products/java/hdf-java-html/hdfview/)
         * there is an option to output the data in tab delimited text files as well
 * there is also a command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
+* note: bamliquidator_batch.py is currently in beta testing, and defaults to sending performance measurements via email -- this can be disabled with the `--skip_email` argument (see this [sample email](bamliquidator_batch_sample_perf_tracking_email))
+    * this feature will be removed (or at least not be the default) once bamliquidator_batch.py leaves beta status
 
 <a name="Install"/>
 # Install Instructions
@@ -74,7 +76,7 @@ $
 ```
 $ python bamliquidator_batch.py --help
 usage: bamliquidator_batch.py [-h] [-o OUTPUT_DIRECTORY] [-c COUNTS_FILE]
-                              [-b BIN_SIZE] [-r REGIONS_FILE] [-f]
+                              [-b BIN_SIZE] [-r REGIONS_FILE] [-f] [-s]
                               bam_file_path
 
 Count the number of base pair reads in each bin or region in the bam file(s)
@@ -126,6 +128,10 @@ optional arguments:
                         http://www.hdfgroup.org/products/java/hdf-java-
                         html/hdfview/ for an easy to use GUI for browsing HDF5
                         files
+  -s, --skip_email      skip sending performance tracking email -- these
+                        emails are sent by default during beta testing, and
+                        will be removed (or at least not be the default) when
+                        this app leaves beta
 ```
 
 #### bamliquidator
