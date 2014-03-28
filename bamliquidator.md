@@ -194,7 +194,7 @@ optional arguments:
                         uniform bins counts.h5 file: "bin_counts",
                         "normalized_counts", "sorted_summary", or "summary".
                         If none specified flattens every table in the h5 file,
-                        using the name name as a file prefix.
+                        using the table name as a file prefix.
 ```
 
 <a name="Performance"/>
