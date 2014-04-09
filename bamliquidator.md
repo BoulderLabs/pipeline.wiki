@@ -32,7 +32,7 @@ THIS DOWNLOAD IS OUTDATED -- PLEASE INSTEAD [FOLLOW THE DEVELOPER INSTRUCTIONS T
 1. install dependencies
     * on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
     ````
-sudo apt-get install libhdf5-7 libtcmalloc-minimal4 libc++1 python-numpy python-pandas python-redis python-pip python-tables samtools libtbb2
+sudo apt-get install libhdf5-7 libtcmalloc-minimal4 python-numpy python-pandas python-redis python-pip python-tables samtools libtbb2
 sudo pip install six --upgrade
 sudo pip install bokeh
     ````
@@ -79,8 +79,9 @@ $
 * run `python bamliquidator_batch.py --help` for the latest documentation, including optional arguments, but here is a snapshot:
 ```
 $ python bamliquidator_batch.py --help
-usage: bamliquidator_batch.py [-h] [-o OUTPUT_DIRECTORY] [-c COUNTS_FILE]
-                              [-b BIN_SIZE] [-r REGIONS_FILE] [-f] [-s]
+usage: bamliquidator_batch.py [-h] [-v] [-b BIN_SIZE | -r REGIONS_FILE]
+                              [-o OUTPUT_DIRECTORY] [-c COUNTS_FILE] [-f] [-s]
+                              [-e EXTENSION] [--sense {+,-,.}] [-m]
                               bam_file_path
 
 Count the number of base pair reads in each bin or region in the bam file(s)
@@ -109,6 +110,13 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
+  -v, --version         show program's version number and exit
+  -b BIN_SIZE, --bin_size BIN_SIZE
+                        Number of base pairs in each bin -- the smaller the
+                        bin size the longer the runtime and the larger the
+                        data files (default is 100000)
+  -r REGIONS_FILE, --regions_file REGIONS_FILE
+                        a region file in either .gff or .bed format
   -o OUTPUT_DIRECTORY, --output_directory OUTPUT_DIRECTORY
                         Directory to create and output the h5 and/or html
                         files to (aborts if already exists). Default is
@@ -117,13 +125,6 @@ optional arguments:
                         HDF5 counts file from a prior run to be appended to.
                         If unspecified, defaults to creating a new file
                         "counts.h5" in the output directory.
-  -b BIN_SIZE, --bin_size BIN_SIZE
-                        Number of base pairs in each bin -- the smaller the
-                        bin size the longer the runtime and the larger the
-                        data files (default is 100000). This argument is
-                        ignored if regions are provided.
-  -r REGIONS_FILE, --regions_file REGIONS_FILE
-                        a region file in either .gff or .bed format
   -f, --flatten         flatten all HDF5 tables into tab delimited text files
                         in the output directory, one for each chromosome (note
                         that HDF5 files can be efficiently queried and used
@@ -136,6 +137,14 @@ optional arguments:
                         emails are sent by default during beta testing, and
                         will be removed (or at least not be the default) when
                         this app leaves beta
+  -e EXTENSION, --extension EXTENSION
+                        Extends reads by n bp (default is 0)
+  --sense {+,-,.}       Map to '+' (forward), '-' (reverse) or '.' (both)
+                        strands. For gff regions, default is to use the sense
+                        specified by the gff file; otherwise, default maps to
+                        both.
+  -m, --match_bamToGFF  match bamToGFF_turbo.py matrix output format, storing
+                        the result as matrix.gff in the output folder
 ```
 
 #### bamliquidator
@@ -151,13 +160,19 @@ $ ./bamliquidator
 6. number of summary points
 7. extension length
 ```
-Example counting the number of reads on both strands from base pair 100 to 200 on chromosome 1 (inclusive):
+Example counting the number of positions overlapped by a read on both strands from base pair 100 to 200 on chromosome 1 (inclusive):
 ```
 $ bamliquidator 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam chr1 100 200 . 1 0
 120
 $ 
 ```
-(TODO: add examples with summary points > 1, and explain what extension length does)
+Example counting the number of positions overlapped by a read on the forward strand from base pair 0 to 100000 on chromosome 1 (inclusive), extending the read by 200 base pairs, and getting two summary points (the first output line corresponds to base pair 0 to 50000, and the second to 50000 to 100000):
+```
+$ bamliquidator 20130221_629_hg19.sorted.bam chr1 0 100000 + 2 200
+195261
+59617
+$
+```
 
 <a name="flattener"/>
 #### flattener.py
@@ -213,8 +228,8 @@ optional arguments:
 CPU | Memory | Storage | OS | Liquidation seconds (cold/warmed) | Batch seconds (cold/warmed) | Notes
 ----|--------|---------|----|-----------------------------------|-----------------------------|------
 2GHz Core i7-3667U (dual core) | 8 GB 1600MHz DDR3 | Apple SSD TS128E | Mac OS 10.8.5 | 22.070482 / 20.853430 | 26.841s / 25.203s | git commit [566a2eb](https://github.com/BradnerLab/pipeline/tree/566a2eb86a5a2224780a666d60bef26fc7f66bc2)
-2.1GHz Opteron 6272 (32 cores) | 128 GB | ~12 MB/sec NAS | Ubuntu 12.04.4 LTS | 111.846415 / 11.771622 | 118.630 / 18.015 | git commit [566a2eb](https://github.com/BradnerLab/pipeline/tree/566a2eb86a5a2224780a666d60bef26fc7f66bc2)
-2.1GHz Opteron 6272 (32 cores) | 128 GB | Dual SSD | Ubuntu 12.04.4 LTS | 11.629656 / 12.311273 | 20.531 / 18.841s | git commit [566a2eb](https://github.com/BradnerLab/pipeline/tree/566a2eb86a5a2224780a666d60bef26fc7f66bc2)
+2.1GHz Opteron 6272 (32 cores) | 128 GB | ~12 MB/sec NAS | Ubuntu 12.04.4 LTS | 134.242138s / 3.260263s | 143.31s / 9.23s | git commit [4d4b018](https://github.com/BradnerLab/pipeline/tree/4d4b018244440eda555608f4b7a129e679a99434)
+2.1GHz Opteron 6272 (32 cores) | 128 GB | Dual SSD | Ubuntu 12.04.4 LTS | 11.629656s / 12.311273s | 20.531 / 18.841s | git commit [566a2eb](https://github.com/BradnerLab/pipeline/tree/566a2eb86a5a2224780a666d60bef26fc7f66bc2)
 
 Tests results are from the following command:
 
@@ -224,7 +239,7 @@ time python bamliquidator_batch.py path_bar/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt
 
 The batch time is the real time reported by the time command, and the liquidation time is the time reported in the output formatted like "Liquidation completed in 22.070482 seconds".  The first time is from a cold run, and the second time is from a consecutive run which probably utilizes the bam file cached in RAM.  To ensure the cold run is really cold, execute with a fresh boot of the computer, or on Linux [clear the cache](http://www.linuxinsight.com/proc_sys_vm_drop_caches.html) by running `sync` followed by `echo 3 > /proc/sys/vm/drop_caches` .
 
-Please email jdimatteo@gmail.com to share your performance results.  Please use the same files for testing: the [.bam file](https://www.dropbox.com/s/bu75ojqr2ibkf57/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam) and [.bai file](https://www.dropbox.com/s/a71ngagu2k8pgiv/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam.bai) (also [ucsc_chromSize.txt](https://www.dropbox.com/s/ixwlnlz3mvwx5gn/ucsc_chromSize.txt) can be used if necessary); note that this .bam file is a processed version of a publicly available dataset that can be found at http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE44931 .
+Please email jdimatteo@gmail.com to share your performance results.  Please use the same files for testing: the [.bam file](https://www.dropbox.com/s/bu75ojqr2ibkf57/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam) and [.bai file](https://www.dropbox.com/s/a71ngagu2k8pgiv/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam.bai); note that this .bam file is a processed version of a publicly available dataset that can be found at http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE44931 .
 
 <a name="Developers"/>
 # Developers
@@ -235,46 +250,31 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 
 <a name="check-list"/>
 #### Developer Getting Started Check List
-1. install dependencies: SAMtools, HDF5, boost, C++11 (clang/libc++), tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
+1. install dependencies: SAMtools, HDF5, boost, Intel TBB, tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
         * install dependencies under [Install](#Install), then install these:
         ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev clang-3.4 libc++-dev libtbb-dev
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev libtbb-dev
         ````
     * Ubuntu 12.04 LTS
         * dependencies in default apt repo:
         ````
 sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip subversion python-software-properties cmake samtools libtbb-dev
         ````
-        * install clang:
-        ````
-sudo add-apt-repository ppa:nmi/llvm-3.3
-sudo apt-get update
-sudo apt-get install clang-3.3
-        ````
-        * install libc++
-            * review instructions at http://libcxx.llvm.org/ , but the following worked for me:
-            ````
-jdm@tod:~/Downloads$ svn co http://llvm.org/svn/llvm-project/libcxx/trunk libcxx
-jdm@tod:~/Downloads$ mkdir libcxx-build; cd libcxx-build
-jdm@tod:~/Downloads/libcxx-build$ CC=clang CXX=clang++ cmake -G "Unix Makefiles" -DLIBCXX_CXX_ABI=libstdc++ -DLIBCXX_LIBSUPCXX_INCLUDE_PATHS="/usr/include/c++/4.6/;/usr/include/c++/4.6/x86_64-linux-gnu/" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr ../libcxx
-jdm@tod:~/Downloads/libcxx-build$ make
-jdm@tod:~/Downloads/libcxx-build$ sudo make install
-            ````
-        4. install bokeh
+        * install bokeh
              * `sudo pip install six --upgrade`
              * `sudo pip install bokeh==0.4`
                  * I specified version 0.4 here, since the default latest version install seems broken with Ubuntu 12.04 LTS at the time of this writing (0.4.1)
-        5. upgrade to pytables 3 or later
+        * upgrade to pytables 3 or later
              * `sudo pip install --upgrade numexpr`
              * `sudo pip install --upgrade cython`
              * `sudo pip install --upgrade tables`
     * Mac OS X (10.8 or later)
-        * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities for clang and libc++
+        * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities
             * to install the command line utilities, go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
         * install and use [homebrew](http://brew.sh/) for the rest of the dependencies, and then run:
             * `brew tap homebrew/science`
-            * `brew install samtools boost hdf5 google-perftools`
+            * `brew install samtools boost hdf5 google-perftools tbb`
             * `ln -s /usr/local/Cellar/samtools/0.1.19/include/bam /usr/local/include/samtools`
                 * the installed samtools version may vary on your system, e.g. replace 0.1.19 with 0.1.20 or whatever number is installed in your /usr/local/Cellar/samtools/ directory
                 * this is so that the sam.h can be found in a default search path in the same directory "samtools" as setup by the Ubuntu package libbam-dev
