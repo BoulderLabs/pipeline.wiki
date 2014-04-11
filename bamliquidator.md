@@ -280,7 +280,7 @@ sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-pe
                 * this is so that the sam.h can be found in a default search path in the same directory "samtools" as setup by the Ubuntu package libbam-dev
 2. checkout, build the code, and verify runs
 ```
-$ git clone -b hot-spots https://github.com/BradnerLab/pipeline.git # todo: remove hot-spots branch after reintegrated
+$ git clone https://github.com/BradnerLab/pipeline.git
 $ cd pipeline/bamliquidator_internal
 $ make
 $ ./bamliquidator_bins 
@@ -307,19 +307,17 @@ $
 
 The components of bamliquidator can all be used independently, but are run together by bamliquidator_batch.py:
 
-1. [bamliquidator.h](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.h)/[cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.cpp): generates the raw bin counts
+1. [bamliquidator.h](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidator.h)/[cpp](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidator.cpp): generates the raw bin counts
     * defines the function `liquidate`, which reads a .bam file to do the counting
-    * used to create the bamliquidate command line executable ([bamliquidator.m.cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.m.cpp)), and is the core of bamliquidator_batch
-2. [bamliquidator_bins.m.cpp](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator_bins.m.cpp)
-    * calls the [liquidate](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/bamliquidator.h) function on each chromosome in parallel, and writes the results in HDF5 format
+    * used to create the bamliquidate command line executable ([bamliquidator.m.cpp](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidator.m.cpp)), and is the core of bamliquidator_batch
+2. [bamliquidator_bins.m.cpp](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidator_bins.m.cpp)
+    * calls the [liquidate](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidator.h) function on each chromosome in parallel, and writes the results in HDF5 format
     * used to create the bamliquidator_internal/bamliquidator_bins command line utility, which is called by bamliquidator_batch.py
-2. [bamliquidator_batch.py](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidatorbatch.py): orchestrates the whole process, and is intended to be the primary user facing application
+2. [bamliquidator_batch.py](https://github.com/BradnerLab/pipeline/blob/master/bamliquidatorbatch.py): orchestrates the whole process, and is intended to be the primary user facing application
     1. unless an h5 file has been provided for appending to, creates the counts.h5 file in the output directory
     2. finds the .bam files to include in processing (see functions all_bam_files_in_directory and bam_files_with_no_counts called by main function)
     3. runs bamliquidator_internal/bamliquidator_batch executable on each .bam file (see python function liquidate), storing the results in the counts.h5 file
     4. calls the normalize_plot_and_summarize module
-3. [normalize_plot_and_summarize.py](https://github.com/BradnerLab/pipeline/blob/hot-spots/bamliquidator_internal/normalize_plot_and_summarize.py): the post-processing of the bin counts
+3. [normalize_plot_and_summarize.py](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/normalize_plot_and_summarize.py): the post-processing of the bin counts
     * normalized counts, percentiles, and summaries are calculated and stored in hdf5 tables in the counts.h5 file
     * plots are stored in .html files
-
-TODO: update these component links to use master after hot-spots is reintegrated
