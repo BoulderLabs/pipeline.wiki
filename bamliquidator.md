@@ -225,6 +225,8 @@ optional arguments:
 <a name="Performance"/>
 # Performance
 
+Peak performance has been observed at over 8.8 millions of reads liquidated per second.  Storage speed is usually the bottleneck.
+
 CPU | Memory | Storage | OS | Liquidation seconds (cold/warmed) | Batch seconds (cold/warmed) | Notes
 ----|--------|---------|----|-----------------------------------|-----------------------------|------
 2GHz Core i7-3667U (dual core) | 8 GB 1600MHz DDR3 | Apple SSD TS128E | Mac OS 10.8.5 | 22.070482 / 20.853430 | 26.841s / 25.203s | git commit [566a2eb](https://github.com/BradnerLab/pipeline/tree/566a2eb86a5a2224780a666d60bef26fc7f66bc2)
