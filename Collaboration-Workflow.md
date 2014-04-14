@@ -45,6 +45,8 @@ Bar will update hello.py, and Foo will code review it.
     * ![MergePullRequest.png](http://jdimatteo.github.io/images/MergePullRequest.png)
     * Bar clicks the "Confirm merge" button
     * the pull request is now marked as merged
+    * Bar clicks the "Delete branch" button
+        * Note that all branch history is preserved, deleting it just indicates that it is no longer being developed
     * Bar can go ahead and close the issue
 8. Jenkins GUI wrapper jobs (and anything else using master) automatically uses updated master
 
