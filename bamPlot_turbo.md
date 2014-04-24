@@ -3,9 +3,6 @@
 * [Usage](#Usage)
 * [Examples](#Examples)
     * [Plotting a single locus](#single_locus_example)
-    * [bamliquidator](#bamliquidator)
-    * [flattener.py](#flattener)
-
 
 <a name="Overview"/>
 # Overview
