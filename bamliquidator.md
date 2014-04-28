@@ -261,7 +261,7 @@ sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-pe
     * Ubuntu 12.04 LTS
         * dependencies in default apt repo:
         ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip subversion python-software-properties cmake samtools libtbb-dev
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip python-software-properties samtools libtbb-dev
         ````
         * install bokeh
              * `sudo pip install six --upgrade`
