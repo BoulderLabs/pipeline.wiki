@@ -55,11 +55,13 @@ Bar will update hello.py, and Foo will code review it.
 ![open_source_collaboration_workflow_with_release_phase.png](http://jdimatteo.github.io/images/open_source_collaboration_workflow_with_release_phase.png)
 
 ### References
-* http://scottchacon.com/2011/08/31/github-flow.html
-* https://github.com/blog/1557-github-flow-in-the-browser
-* https://help.github.com/articles/using-pull-requests
-* https://github.com/blog/1377-create-and-delete-branches
-* https://github.com/blog/957-introducing-issue-mentions
-* https://help.github.com/articles/how-do-i-set-up-a-team
-* http://nvie.com/posts/a-successful-git-branching-model/
-* [Version Control with Git](http://www.amazon.com/Version-Control-Git-collaborative-development/dp/1449316387)
+* code reviews: http://blog.codinghorror.com/code-reviews-just-do-it/
+* git:
+    * http://scottchacon.com/2011/08/31/github-flow.html
+    * https://github.com/blog/1557-github-flow-in-the-browser
+    * https://help.github.com/articles/using-pull-requests
+    * https://github.com/blog/1377-create-and-delete-branches
+    * https://github.com/blog/957-introducing-issue-mentions
+    * https://help.github.com/articles/how-do-i-set-up-a-team
+    * http://nvie.com/posts/a-successful-git-branching-model/
+    * [Version Control with Git](http://www.amazon.com/Version-Control-Git-collaborative-development/dp/1449316387)
