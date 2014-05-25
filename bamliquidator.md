@@ -25,21 +25,26 @@
     * this feature will be removed (or at least not be the default) once bamliquidator_batch.py leaves beta status
 
 <a name="Install"/>
-# Install Instructions
+# Ubuntu 12.04 LTS Install Instructions
 
-THIS DOWNLOAD IS OUTDATED -- PLEASE INSTEAD [FOLLOW THE DEVELOPER INSTRUCTIONS TO BUILD FROM SOURCE](#check-list).
+THESE INSTALL INSTRUCTIONS ARE CURRENTLY A WORK IN PROGRESS AND ARE INCOMPLETE.  In the mean time, please [follow the developer instructions to build from source](#check-list).
 
-1. install dependencies
-    * on Ubuntu 13.10 run the following from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
+If you aren't running Ubuntu 12.04 LTS, please [follow the developer instructions to build from source](#check-list).
+
+1. Add the Bradner Lab pipeline PPA from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):    
     ````
-sudo apt-get install libhdf5-7 libtcmalloc-minimal4 python-numpy python-pandas python-redis python-pip python-tables samtools libtbb2
-sudo pip install six --upgrade
-sudo pip install bokeh
+sudo add-apt-repository ppa:bradner-computation/pipeline
+sudo apt-get update
     ````
-2. [download the latest release](http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz)
-    * e.g. `wget http://jdimatteo.github.io/releases/bamliquidator_201402090142.tar.gz`
-3. uncompress
-    * `tar -xzf bamliquidator_201402090142.tar.gz`
+2. Install using the ppa:
+    ````
+sudo apt-get install bamliquidator
+    ````
+
+You can install to the latest version in the future with the following command:
+    ````
+sudo apt-get upgrade bamliquidator
+    ````
 
 <a name="Usage"/>
 # Usage
