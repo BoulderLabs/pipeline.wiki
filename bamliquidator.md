@@ -32,19 +32,19 @@ THESE INSTALL INSTRUCTIONS ARE CURRENTLY A WORK IN PROGRESS AND ARE INCOMPLETE. 
 If you aren't running Ubuntu 12.04 LTS, please [follow the developer instructions to build from source](#check-list).
 
 1. Add the Bradner Lab pipeline PPA from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):    
-    ````
+    ```
 sudo add-apt-repository ppa:bradner-computation/pipeline
 sudo apt-get update
-    ````
+    ```
 2. Install using the ppa:
-    ````
+    ```
 sudo apt-get install bamliquidator
-    ````
+    ```
 
 You can install to the latest version in the future with the following command:
-    ````
+    ```
 sudo apt-get upgrade bamliquidator
-    ````
+    ```
 
 <a name="Usage"/>
 # Usage
