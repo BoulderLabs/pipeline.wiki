@@ -25,26 +25,29 @@
     * this feature will be removed (or at least not be the default) once bamliquidator_batch.py leaves beta status
 
 <a name="Install"/>
-# Install Instructions
+# Install
 
 THESE INSTALL INSTRUCTIONS ARE CURRENTLY A WORK IN PROGRESS AND ARE INCOMPLETE.  In the mean time, please [follow the developer instructions to build from source](#check-list).
 
-If you aren't running Ubuntu 12.04 LTS, please [follow the developer instructions to build from source](#check-list).
+These instructions only currently work on Ubuntu 12.04 LTS.  If you aren't running Ubuntu 12.04 LTS, please [follow the developer instructions to build from source](#check-list).
 
-1. Add the Bradner Lab pipeline PPA from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):    
-    ```
-sudo add-apt-repository ppa:bradner-computation/pipeline
-sudo apt-get update
-    ```
-2. Install using the ppa:
-    ```
-sudo apt-get install bamliquidator
-    ```
+1. Add the Bradner Lab pipeline PPA from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
 
-You can install to the latest version in the future with the following command:
-    ```
+ ```
+ sudo add-apt-repository ppa:bradner-computation/pipeline
+ sudo apt-get update
+ ```
+
+2. Install using the ppa:  
+
+ ```
+ sudo apt-get install bamliquidator
+ ```
+
+You can upgrade to the latest version in the future with the following command:
+```
 sudo apt-get upgrade bamliquidator
-    ```
+```
 
 <a name="Usage"/>
 # Usage
