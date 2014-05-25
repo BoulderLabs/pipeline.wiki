@@ -25,7 +25,7 @@
     * this feature will be removed (or at least not be the default) once bamliquidator_batch.py leaves beta status
 
 <a name="Install"/>
-# Ubuntu 12.04 LTS Install Instructions
+# Install Instructions
 
 THESE INSTALL INSTRUCTIONS ARE CURRENTLY A WORK IN PROGRESS AND ARE INCOMPLETE.  In the mean time, please [follow the developer instructions to build from source](#check-list).
 
