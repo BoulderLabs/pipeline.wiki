@@ -46,7 +46,7 @@ These instructions only currently work on Ubuntu 12.04 LTS.  If you aren't runni
 
 You can upgrade to the latest version in the future with the following command:
 ```
-sudo apt-get upgrade bamliquidator
+sudo apt-get update && sudo apt-get upgrade bamliquidator
 ```
 
 <a name="Usage"/>
