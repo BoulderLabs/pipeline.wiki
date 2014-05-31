@@ -1,9 +1,9 @@
 * [Overview](#Overview)  
 * [Install](#Install)  
 * [Usage](#Usage)
-    * [bamliquidator_batch.py](#bamliquidator_batch)
+    * [bamliquidator_batch](#bamliquidator_batch)
     * [bamliquidator](#bamliquidator)
-    * [flattener.py](#flattener)
+    * [bamliquidator_flattener](#flattener)
 * [Performance](#Performance)  
 * [Developers](#Developers)
     * [getting started check list](#check-list)
@@ -21,8 +21,6 @@
         * the HDF5 files can be viewed directly with the cross platform tool [HDFView](http://www.hdfgroup.org/products/java/hdf-java-html/hdfview/)
         * there is an option to output the data in tab delimited text files as well
 * there is also a command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
-* note: bamliquidator_batch.py is currently in beta testing, and defaults to sending performance measurements via email -- this can be disabled with the `--skip_email` argument (see this [sample email](bamliquidator_batch_sample_perf_tracking_email))
-    * this feature will be removed (or at least not be the default) once bamliquidator_batch.py leaves beta status
 
 <a name="Install"/>
 # Install
@@ -61,10 +59,10 @@ sudo apt-get update && sudo apt-get upgrade bamliquidator && sudo pip upgrade Ba
 <a name="Usage"/>
 # Usage
 <a name="bamliquidator_batch">
-#### bamliquidator_batch.py
-* bamliquidator_batch.py processes a single .bam file or a directory of bam files, e.g.
+#### bamliquidator_batch
+* bamliquidator_batch processes a single .bam file or a directory of bam files, e.g.
 ```
-$ time python bamliquidator_batch.py bam_links/
+$ time bamliquidator_batch bam_links/
 Liquidating ./links/lymphoblastoid/20131015_219_hg19.sorted.bam (file 1 of 4, 08:38:51)
 Liquidation completed: 215.680825 seconds, 358319644 reads, 1.659860 millions of reads per second
 Liquidating ./links/lymphoblastoid/20131015_218_hg19.sorted.bam (file 2 of 4, 08:42:26)
@@ -81,10 +79,8 @@ Plotting
 -- skipping plotting chrM because not enough bins (only 1)
 -- skipping plotting chrM because not enough bins (only 1)
 Summarizing
-Emailing hardware info and performance measurements for tracking
-Emailing took 9.504616 seconds
 
-real    4m29.528s
+real    4m20.028s
 user    15m31.558s
 sys     3m9.160s
 $ ls output
@@ -93,7 +89,7 @@ chr11.html  chr14.html  chr17.html  chr1.html   chr22.html  chr4.html  chr7.html
 chr12.html  chr15.html  chr18.html  chr20.html  chr2.html   chr5.html  chr8.html  chrX.html  summary.html
 $ 
 ```
-* run `python bamliquidator_batch.py --help` for the latest documentation, including optional arguments, but here is a snapshot:
+* run `bamliquidator_batch --help` for the latest documentation, including optional arguments, but here is a snapshot:
 ```
 $ python bamliquidator_batch.py --help
 usage: bamliquidator_batch.py [-h] [-v] [-b BIN_SIZE | -r REGIONS_FILE]
@@ -192,12 +188,12 @@ $
 ```
 
 <a name="flattener"/>
-#### flattener.py
+#### bamliquidator_flattener
 * flattener writes hdf5 files to text files
-* flattener is either run via the --flatten argument of bamliquidator_batch.py, or directly via flattener.py
+* flattener is either run via the --flatten argument of bamliquidator_batch, or directly via bamliquidator_flattener
 * for example:
 ```
-$ python flattener.py --table sorted_summary ../output/counts.h5 ../output
+$ bamliquidator_flattener --table sorted_summary ../output/counts.h5 ../output
 $ head ../output/sorted_summary_chr1.tab
 bin_number	avg_cell_type_percentile	cell_types_gte_95th_percentile	cell_types_lt_95th_percentile	lines_gte_95th_percentile	lines_lt_95th_percentile	cell_types_gte_5th_percentile	cell_types_lt_5th_percentile	lines_gte_5th_percentile	lines_lt_5th_percentile
 1498	99.986831275720164	1	0	1	0	1	0	1	0
@@ -210,11 +206,10 @@ bin_number	avg_cell_type_percentile	cell_types_gte_95th_percentile	cell_types_lt
 1559	99.703703703703709	1	0	1	0	1	0	1	0
 1564	99.683950617283941	1	0	1	0	1	0	1	0
 ```
-* flattener.py is in the bamliquidator_internal directory
-* flattener.py usage is described with the --help argument:
+* bamliquidator_flattener usage is described with the --help argument:
 ```
-$ python flattener.py --help
-usage: flattener.py [-h] [-t TABLE] h5_file output_directory
+$ bamliquidator_flattener --help
+usage: bamliquidator_flattener [-h] [-t TABLE] h5_file output_directory
 
 Writes bamliquidator_batch.py hdf5 tables into tab delimited text files, one
 for each chromosome. Note that this is provided as a convenience, but it is
