@@ -1,5 +1,5 @@
 * [Overview](#Overview)  
-* [Install/Upgrade/Uninstall](#Install)  
+* [Install / Upgrade / Uninstall](#Install)  
 * [Usage](#Usage)
     * [bamliquidator_batch](#bamliquidator_batch)
     * [bamliquidator](#bamliquidator)
@@ -40,7 +40,7 @@ These instructions only currently work on Ubuntu 12.04 LTS.  If you aren't runni
  sudo apt-get install bamliquidator
  ```
 
-3. Install the remaining python dependencies (and save the log.txt if you need to uninstall later):
+3. Install the remaining python dependencies (and save the log.txt if you want to uninstall dependencies later):
 
  ```
  sudo pip install BamLiquidatorBatch --log log.txt
