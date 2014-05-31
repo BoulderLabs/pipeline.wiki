@@ -25,8 +25,6 @@
 <a name="Install"/>
 # Install
 
-THESE INSTALL INSTRUCTIONS ARE CURRENTLY A WORK IN PROGRESS AND ARE INCOMPLETE.  In the mean time, please [follow the developer instructions to build from source](#check-list).
-
 These instructions only currently work on Ubuntu 12.04 LTS.  If you aren't running Ubuntu 12.04 LTS, please [follow the developer instructions to build from source](#check-list).
 
 1. Add the Bradner Lab pipeline PPA from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
@@ -42,19 +40,28 @@ These instructions only currently work on Ubuntu 12.04 LTS.  If you aren't runni
  sudo apt-get install bamliquidator
  ```
 
-3. Install the remaining python dependencies:  
+3. Install the remaining python dependencies (and save the log.txt if you need to uninstall later):
 
  ```
- sudo pip install BamLiquidatorBatch
+ sudo pip install BamLiquidatorBatch --log log.txt
  ```
 
-You can upgrade to the latest version in the future with the following command:
+You can upgrade to the latest version in the future with the following:
+
 ```
-sudo apt-get update && sudo apt-get upgrade bamliquidator && sudo pip upgrade BamLiquidatorBatch
+sudo apt-get update
+sudo apt-get upgrade bamliquidator
+sudo pip install BamLiquidatorBatch --upgrade --no-deps
 ```
 
-- todo: test upgrading with pip
-- todo: how to uninstall pip dependencies (is there a pip log besides stdout of "Installing collected packages: bokeh, BamLiquidatorBatch, Flask, Jinja2, MarkupSafe, Werkzeug, greenlet, itsdangerous, python-dateutil, pytz, requests, six, pygments, pystache, markdown, PyYAML, nose, mock, colorama, websocket, gevent, gevent-websocket, redis, numpy, pandas" so that someone could track down and uninstall all these? how to feed yes to each one so not prompted a dozen times?)
+You can uninstall with the following:
+
+```
+sudo apt-get remove bamliquidator
+sudo pip uninstall BamLiquidatorBatch
+```
+
+Note that this won't uninstall all dependencies that maybe have been installed as part of installation.  To remove these dependencies do `sudo apt-get remove bamliquidator --auto-remove` and pip uninstall whatever was installed by pip.  pip doesn't provide an "auto-remove" option, but you can check your pip log to see all the installed dependencies listed after "Installing collected packages", e.g. you might end up doing this to uninstall all these dependencies "sudo pip uninstall BamLiquidatorBatch bokeh Flask Jinja2 MarkupSafe Werkzeug greenlet itsdangerous python-dateutil pytz requests six pygments pystache markdown PyYAML nose mock colorama websocket gevent gevent-websocket redis numpy pandas".
 
 <a name="Usage"/>
 # Usage
