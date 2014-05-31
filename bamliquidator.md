@@ -44,10 +44,19 @@ These instructions only currently work on Ubuntu 12.04 LTS.  If you aren't runni
  sudo apt-get install bamliquidator
  ```
 
+3. Install the remaining python dependencies:  
+
+ ```
+ sudo pip install BamLiquidatorBatch
+ ```
+
 You can upgrade to the latest version in the future with the following command:
 ```
-sudo apt-get update && sudo apt-get upgrade bamliquidator
+sudo apt-get update && sudo apt-get upgrade bamliquidator && sudo pip upgrade BamLiquidatorBatch
 ```
+
+- todo: test upgrading with pip
+- todo: how to uninstall pip dependencies (is there a pip log besides stdout of "Installing collected packages: bokeh, BamLiquidatorBatch, Flask, Jinja2, MarkupSafe, Werkzeug, greenlet, itsdangerous, python-dateutil, pytz, requests, six, pygments, pystache, markdown, PyYAML, nose, mock, colorama, websocket, gevent, gevent-websocket, redis, numpy, pandas" so that someone could track down and uninstall all these? how to feed yes to each one so not prompted a dozen times?)
 
 <a name="Usage"/>
 # Usage
