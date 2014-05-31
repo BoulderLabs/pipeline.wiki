@@ -1,5 +1,8 @@
 * [Overview](#Overview)  
-* [Install](#Install)  
+* [Installing](#Install)  
+    * [Install](#Install)
+    * [Upgrade](#Upgrade)
+    * [Uninstall](#Uninstall)
 * [Usage](#Usage)
     * [bamliquidator_batch](#bamliquidator_batch)
     * [bamliquidator](#bamliquidator)
@@ -46,6 +49,8 @@ These instructions only currently work on Ubuntu 12.04 LTS.  If you aren't runni
  sudo pip install BamLiquidatorBatch --log log.txt
  ```
 
+<a name="Upgrade"/>
+#### Upgrade
 You can upgrade to the latest version in the future with the following:
 
 ```
@@ -54,6 +59,8 @@ sudo apt-get upgrade bamliquidator
 sudo pip install BamLiquidatorBatch --upgrade --no-deps
 ```
 
+<a name="Uninstall"/>
+#### Uninstall
 You can uninstall with the following:
 
 ```
