@@ -103,11 +103,11 @@ $
 ```
 * run `bamliquidator_batch --help` for the latest documentation, including optional arguments, but here is a snapshot:
 ```
-$ python bamliquidator_batch.py --help
-usage: bamliquidator_batch.py [-h] [-v] [-b BIN_SIZE | -r REGIONS_FILE]
-                              [-o OUTPUT_DIRECTORY] [-c COUNTS_FILE] [-f] [-s]
-                              [-e EXTENSION] [--sense {+,-,.}] [-m]
-                              bam_file_path
+$ bamliquidator_batch --help
+usage: bamliquidator_batch [-h] [-v] [-b BIN_SIZE | -r REGIONS_FILE]
+                           [-o OUTPUT_DIRECTORY] [-c COUNTS_FILE] [-f] [-s]
+                           [-e EXTENSION] [--sense {+,-,.}] [-m]
+                           bam_file_path
 
 Count the number of base pair reads in each bin or region in the bam file(s)
 at the given directory, and then normalize, plot bins, and summarize the
@@ -223,7 +223,7 @@ bin_number	avg_cell_type_percentile	cell_types_gte_95th_percentile	cell_types_lt
 $ bamliquidator_flattener --help
 usage: bamliquidator_flattener [-h] [-t TABLE] h5_file output_directory
 
-Writes bamliquidator_batch.py hdf5 tables into tab delimited text files, one
+Writes bamliquidator_batch hdf5 tables into tab delimited text files, one
 for each chromosome. Note that this is provided as a convenience, but it is
 hoped that the hdf5 files will be used directly since they are much more
 efficient to work with -- e.g. please see http://www.pytables.org/ for easy to
@@ -260,7 +260,7 @@ CPU | Memory | Storage | OS | Liquidation seconds (cold/warmed) | Batch seconds 
 Tests results are from the following command:
 
 ```
-time python bamliquidator_batch.py path_bar/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam
+time bamliquidator_batch 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam
 ```
 
 The batch time is the real time reported by the time command, and the liquidation time is the time reported in the output formatted like "Liquidation completed in 22.070482 seconds".  The first time is from a cold run, and the second time is from a consecutive run which probably utilizes the bam file cached in RAM.  To ensure the cold run is really cold, execute with a fresh boot of the computer, or on Linux [clear the cache](http://www.linuxinsight.com/proc_sys_vm_drop_caches.html) by running `sync` followed by `echo 3 > /proc/sys/vm/drop_caches` .
@@ -270,7 +270,7 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 <a name="Developers"/>
 # Developers
 * bamliquidator was originally developed by Xin Zhong in the laboratory of Ting Wang at Washington University St
-* bamliquidator_batch.py/bamliquidator_bins/bamliquidator_regions are developed/maintained by John DiMatteo under the direction of Charles Lin (laboratory of James Bradner, Dana-Farber Cancer Institute)
+* bamliquidator_batch/bamliquidator_bins/bamliquidator_regions are developed/maintained by John DiMatteo under the direction of Charles Lin (laboratory of James Bradner, Dana-Farber Cancer Institute)
 * additional contributors are welcome, please see [Collaboration Workflow](Collaboration-Workflow)
 * source code is available under [The MIT License](http://opensource.org/licenses/MIT): https://github.com/BradnerLab/pipeline
 
@@ -331,19 +331,19 @@ $
 
 ![bamliquidator_batch_sequence.png](http://jdimatteo.github.io/images/bamliquidator_batch_sequence.png)
 
-The components of bamliquidator can all be used independently, but are run together by bamliquidator_batch.py:
+The components of bamliquidator can all be used independently, but are run together by bamliquidator_batch:
 
 1. [bamliquidator.h](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidator.h)/[cpp](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidator.cpp): generates the raw bin counts
     * defines the function `liquidate`, which reads a .bam file to do the counting
     * used to create the bamliquidate command line executable ([bamliquidator.m.cpp](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidator.m.cpp)), and is the core of bamliquidator_batch
 2. [bamliquidator_bins.m.cpp](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidator_bins.m.cpp)
     * calls the [liquidate](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidator.h) function on each chromosome in parallel, and writes the results in HDF5 format
-    * used to create the bamliquidator_internal/bamliquidator_bins command line utility, which is called by bamliquidator_batch.py
-2. [bamliquidator_batch.py](https://github.com/BradnerLab/pipeline/blob/master/bamliquidatorbatch.py): orchestrates the whole process, and is intended to be the primary user facing application
+    * used to create the bamliquidator_internal/bamliquidator_bins command line utility, which is called by bamliquidator_batch
+2. [bamliquidator_batch](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidatorbatch/bamliquidator_batch.py): orchestrates the whole process, and is intended to be the primary user facing application
     1. unless an h5 file has been provided for appending to, creates the counts.h5 file in the output directory
     2. finds the .bam files to include in processing (see functions all_bam_files_in_directory and bam_files_with_no_counts called by main function)
     3. runs bamliquidator_internal/bamliquidator_batch executable on each .bam file (see python function liquidate), storing the results in the counts.h5 file
     4. calls the normalize_plot_and_summarize module
-3. [normalize_plot_and_summarize.py](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/normalize_plot_and_summarize.py): the post-processing of the bin counts
+3. [normalize_plot_and_summarize.py](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidatorbatch/normalize_plot_and_summarize.py): the post-processing of the bin counts
     * normalized counts, percentiles, and summaries are calculated and stored in hdf5 tables in the counts.h5 file
     * plots are stored in .html files
