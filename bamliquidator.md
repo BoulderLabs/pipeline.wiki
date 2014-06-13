@@ -278,10 +278,12 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 #### Developer Getting Started Check List
 1. install dependencies: SAMtools, HDF5, boost, Intel TBB, tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
-        * install dependencies under [Install](#Install), then install these:
+        * dependencies in default apt repo:
         ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev libtbb-dev
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev libtbb-dev samtools python python-numpy python-pandas python-redis python-pip python-software-properties python-tables python-numexpr
         ````
+        * install bokeh:
+            * `sudo pip install bokeh`
     * Ubuntu 12.04 LTS
         * dependencies in default apt repo:
         ````
@@ -289,8 +291,7 @@ sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-pe
         ````
         * install bokeh
              * `sudo pip install six --upgrade`
-             * `sudo pip install bokeh==0.4`
-                 * I specified version 0.4 here, since the default latest version install seems broken with Ubuntu 12.04 LTS at the time of this writing (0.4.1)
+             * `sudo pip install bokeh`
         * upgrade to pytables 3 or later
              * `sudo pip install --upgrade numexpr`
              * `sudo pip install --upgrade cython`
