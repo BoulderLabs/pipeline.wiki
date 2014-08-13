@@ -249,7 +249,7 @@ optional arguments:
 <a name="Performance"/>
 # Performance
 
-Peak performance has been observed at over 8.8 millions of reads liquidated per second.  Storage speed is usually the bottleneck.
+Peak performance has been observed at over 9.3 millions of reads liquidated per second.  Storage speed is usually the bottleneck.
 
 CPU | Memory | Storage | OS | Liquidation seconds (cold/warmed) | Batch seconds (cold/warmed) | Notes
 ----|--------|---------|----|-----------------------------------|-----------------------------|------
