@@ -53,7 +53,7 @@ You can upgrade to the latest version in the future with the following:
 
 ```
 sudo apt-get update
-sudo apt-get upgrade bamliquidator
+sudo apt-get install bamliquidator
 sudo pip install BamLiquidatorBatch --upgrade --no-deps
 ```
 
