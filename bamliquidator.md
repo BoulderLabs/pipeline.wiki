@@ -57,6 +57,21 @@ sudo apt-get install bamliquidator
 sudo pip install BamLiquidatorBatch --upgrade --no-deps
 ```
 
+You can check what the most current released version is at either of these links:
+* https://pypi.python.org/pypi/BamLiquidatorBatch
+* https://launchpad.net/~bradner-computation/+archive/ubuntu/pipeline
+
+You can check the current local installed version with `bamliquidator_batch --version` and `dpkg -s bamliquidator`, e.g.
+```
+$ bamliquidator_batch --version
+bamliquidator_batch 0.9.3
+$ dpkg -s bamliquidator | grep 'Version'
+Version: 0.9.3-0ppa1~trusty
+$
+```
+
+If you versions don't match, it means you upgraded with pip but not apt-get or vice versa -- please follow the upgrade instructions to get the latest version of both.
+
 <a name="Uninstall"/>
 #### Uninstall
 You can uninstall with the following:
