@@ -49,12 +49,12 @@ These instructions only currently work on Ubuntu 12.04 LTS and Ubuntu 14.04 LTS.
 
 <a name="Upgrade"/>
 #### Upgrade
-You can upgrade to the latest version in the future with the following:
+If you've previously installed with apt-get and pip, you can upgrade to the latest version in the future with the following:
 
 ```
 sudo apt-get update
 sudo apt-get install bamliquidator
-sudo pip install BamLiquidatorBatch --upgrade --no-deps
+sudo pip install BamLiquidatorBatch --upgrade
 ```
 
 You can check what the most current released version is at either of these links:
