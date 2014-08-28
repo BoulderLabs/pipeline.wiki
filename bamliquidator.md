@@ -55,7 +55,7 @@ If you've previously installed with apt-get and pip, you can upgrade to the late
 ```
 sudo apt-get update
 sudo apt-get install bamliquidator
-sudo pip install BamLiquidatorBatch --upgrade
+sudo pip install BamLiquidatorBatch --upgrade # you may want to include --no-deps
 ```
 
 You can check what the most current released version is at either of these links:
