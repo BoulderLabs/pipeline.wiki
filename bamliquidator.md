@@ -8,7 +8,7 @@
 * [Developers](#Developers)
     * [getting started check list](#check-list)
     * [program components](#components)
-    * [contacting](#contacting)
+* [Troubleshooting](#Troubleshooting)
 
 ![Bam Liquidator Table and Plot](http://jdimatteo.github.io/images/BamLiquidatorTableAndPlot.png)
 
@@ -365,11 +365,75 @@ The components of bamliquidator can all be used independently, but are run toget
     * normalized counts, percentiles, and summaries are calculated and stored in hdf5 tables in the counts.h5 file
     * plots are stored in .html files
 
-<a name="contacting"/>
-#### Contacting Developers
+<a name="Troubleshooting"/>
+# Troubleshooting
+## apt-get/pip versions out of sync
+*Problem*
 
+I installed with pip and apt-get, and I see messages like `usage: bamliquidator_regions` followed by error messages like `bamliquidator_regions failed with exit code 1`
+
+*Solution*
+
+Check the version of your install, e.g.
+
+```
+jdimatteo@ubuntu:~$ bamliquidator_batch --version
+bamliquidator_batch 1.1.0
+jdimatteo@ubuntu:~$ dpkg -s bamliquidator | grep 'Version'
+Version: 1.1.0-0ppa1~precise
+jdimatteo@ubuntu:~$ 
+```
+
+If the versions, do not match, please follow the upgrade instructions: 
+
+https://github.com/BradnerLab/pipeline/wiki/bamliquidator#upgrade 
+
+## git clone build is out of date
+
+*Problem*
+
+I did a git clone of pipeline and built from source, and I see messages like `usage: bamliquidator_regions` followed by error messages like `bamliquidator_regions failed with exit code 1`
+
+*Solution*
+
+Verify that you have the latest and did a recent build, e.g.
+
+```
+jd-mba:pipeline jdimatteo$ git checkout master
+Already on 'master'
+jd-mba:pipeline jdimatteo$ git pull
+Already up-to-date.
+jd-mba:pipeline jdimatteo$ cd bamliquidator_internal
+jd-mba:bamliquidator_internal jdimatteo$ make
+make: Nothing to be done for `all'.
+jd-mba:bamliquidator_internal jdimatteo$ 
+```
+
+## my question isn't answered here
 Please report bugs, ask questions, or otherwise contact developers by creating a GitHub issue:
 
 https://github.com/BradnerLab/pipeline/issues/new
 
 Any feedback is appreciated.
+
+You may also consider searching already submitted questions to see if you issue has already been answered or is currently being investigated:
+
+https://github.com/BradnerLab/pipeline/issues?q=is%3Aissue+
+
+To make it easier for someone to help you, please consider including the following information:
+
+1. Whether you installed from apt-get/pip or whether you built from source
+2. the output from the following commands:
+    1. if you installed from apt-get/pip:
+        * bamliquidator_batch --version
+        * dpkg -s bamliquidator | grep 'Version'
+        * which bamliquidator_batch
+        * which bamliquidator_bins
+        * which bamliquidator_regions
+    2. if you built from source, the following run from your pipeline clone directory:
+        * git branch
+        * git log | head
+        * (cd bamliquidator_internal; make)
+        * which bamliquidator_batch
+        * which bamliquidator_bins
+        * which bamliquidator_regions
