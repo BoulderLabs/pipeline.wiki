@@ -384,7 +384,7 @@ Version: 1.1.0-0ppa1~precise
 jdimatteo@ubuntu:~$ 
 ```
 
-If the versions, do not match, please follow the upgrade instructions: 
+If the versions do not match, please follow the upgrade instructions: 
 
 https://github.com/BradnerLab/pipeline/wiki/bamliquidator#upgrade 
 
