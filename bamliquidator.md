@@ -265,7 +265,7 @@ optional arguments:
 <a name="Performance"/>
 # Performance
 
-Peak performance has been observed at over 11 million reads liquidated per second.  Storage speed is usually the bottleneck, and performance is usually improved by disabling hyperthreading.
+Peak performance has been observed at over 11 million reads liquidated per second (with 100K bins).  Storage speed is usually the bottleneck, and performance is usually improved by disabling hyperthreading.
 
 CPU | Memory | Storage | OS | Liquidation seconds (cold/warmed) | Batch seconds (cold/warmed) | Notes
 ----|--------|---------|----|-----------------------------------|-----------------------------|------
