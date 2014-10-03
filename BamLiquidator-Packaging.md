@@ -21,5 +21,5 @@ $ make dput
 1. Follow the steps on https://github.com/BradnerLab/pipeline/wiki/bamliquidator#check-list
 2. `sudo apt-get install devscripts debhelper gnupg-agent pinentry-curses python-stdeb python-all-dev`
 3. generate a gpg key and register the gpg key for the PPA
-    * I don't remember how I did this, but you can copy the already registered key by copying the whole /home/packager/.gnupg directory to another computer to get up and running
+    * I don't remember how I did this, but you can copy the already registered key by copying the whole ec2:/home/packager/.gnupg directory to another computer to get up and running
 4. to reduce number of times entering the gpg passphrase, configure gpg-agent (e.g. see http://unix.stackexchange.com/questions/46960/how-to-configure-gpg-to-enter-passphrase-only-once-per-session)
