@@ -19,6 +19,21 @@ $ git pull
 $ make dput
 ````
 
+### Example Testing Package Before Uploading
+
+````
+$ ssh packager@ec2
+$ cd pipeline/bamliquidator_internal/
+$ git pull
+$ make deb
+$ scp deb_dist/python-bamliquidatorbatch_*.deb bamliquidator_*.deb ubuntu@some-other-ec2-machine:/home/ubuntu
+````
+
+````
+$ ssh ubuntu@some-other-ec2-machine
+$ sudo dpkg -i *bamliquidatorbatch_*.deb
+````
+
 ### Environment Setup Notes
 
 1. Follow the steps on https://github.com/BradnerLab/pipeline/wiki/bamliquidator#check-list
