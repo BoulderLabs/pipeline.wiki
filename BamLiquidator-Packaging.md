@@ -7,9 +7,9 @@
         * contact jdimatteo@gmail.com if you need the gpg passphrase 
 * Ubuntu Launchpad account name is dfbradnerlab@gmail.com
     * Upload errors and acknowledgments are emailed to dfbradnerlab@gmail.com
-* it takes a few minutes for upload to complete
+* it takes a few minutes for new versions to be published
     * it takes a couple minutes for the upload acknowledgment to be emailed
-    * next it takes a couple more minutes to go from status "pending" to "Published" at https://launchpad.net/~bradner-computation/+archive/ubuntu/pipeline/+packages
+    * next, it takes a couple more minutes to go from status "Pending" to "Published" at https://launchpad.net/~bradner-computation/+archive/ubuntu/pipeline/+packages
 
 ### Example Updating the Package Version
 
