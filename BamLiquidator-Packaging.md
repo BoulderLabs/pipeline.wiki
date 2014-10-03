@@ -26,7 +26,7 @@ $ ssh packager@ec2
 $ cd pipeline/bamliquidator_internal/
 $ git pull
 $ make deb
-$ scp deb_dist/python-bamliquidatorbatch_*.deb bamliquidator_*.deb ubuntu@some-other-ec2-machine:/home/ubuntu
+$ scp deb_dist/python-bamliquidatorbatch_*trusty*.deb bamliquidator_*trusty*.deb ubuntu@some-other-ec2-machine:/home/ubuntu
 ````
 
 ````
