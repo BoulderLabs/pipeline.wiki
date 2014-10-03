@@ -32,6 +32,8 @@ $ scp deb_dist/python-bamliquidatorbatch_*.deb bamliquidator_*.deb ubuntu@some-o
 ````
 $ ssh ubuntu@some-other-ec2-machine
 $ sudo dpkg -i *bamliquidatorbatch_*.deb
+$ # do testing
+$ sudo dpkg --remove bamliquidator python-bamliquidatorbatch
 ````
 
 ### Environment Setup Notes
