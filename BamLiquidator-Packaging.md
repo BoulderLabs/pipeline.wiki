@@ -3,8 +3,7 @@
 * `make dput` needs to be run from a proper environment to update the bamliquidator ppa version
 * the Bradner Lab main EC2 instance is configured for packaging with the user `packager`
     * you can use the ubuntu ssh key to as packager
-    * the gpg passphrase only needs to be entered after a reboot of the ec2 machine
-        * contact jdimatteo@gmail.com if you need the gpg passphrase 
+    * if you need the gpg passphrase, contact jdimatteo@gmail.com 
 * Ubuntu Launchpad account name is dfbradnerlab@gmail.com
     * Upload errors and acknowledgments are emailed to dfbradnerlab@gmail.com
 * it takes a few minutes for new versions to be published
