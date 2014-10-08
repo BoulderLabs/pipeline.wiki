@@ -1,6 +1,6 @@
 ## Current Version: 1.1.0
 
-* Stable version with no known bugs affecting bamliquidator_batch
+* Stable version with no known bamliquidator_batch bugs
 
 ## Planned Versions
 
