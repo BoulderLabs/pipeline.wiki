@@ -21,6 +21,8 @@ $ make dput
 
 ### Example Testing Package Before Uploading
 
+Note that may need to temporarily remove circular dependency in python-bamliquidatorbatch.control for this to work.
+
 ````
 $ ssh packager@ec2
 $ cd pipeline/bamliquidator_internal/
