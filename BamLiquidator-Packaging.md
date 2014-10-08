@@ -31,7 +31,8 @@ $ scp deb_dist/python-bamliquidatorbatch_*trusty*.deb bamliquidator_*trusty*.deb
 
 ````
 $ ssh ubuntu@some-other-ec2-machine
-$ sudo dpkg -i *bamliquidatorbatch_*.deb
+$ sudo apt-get install gdebi-core
+$ sudo gdebi *bamliquidatorbatch_*.deb
 $ # do testing
 $ sudo dpkg --remove bamliquidator python-bamliquidatorbatch
 ````
