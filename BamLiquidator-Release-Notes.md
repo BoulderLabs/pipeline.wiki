@@ -4,7 +4,7 @@
 
 ## Planned Versions
 
-# 1.2.0
+### 1.2.0
 
 * Replaced pip bamliquidatorbatch package with a deb package, to resolve possibility of bamliquidator/bamliquidatorbatch versions getting out of sync
 * Todo
