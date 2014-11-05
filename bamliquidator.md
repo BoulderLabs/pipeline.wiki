@@ -396,7 +396,7 @@ file_name	region_name	start	stop	strand	count	normalized_count
 20130221_629_hg19.sorted.bam	Test1	10000	10005	.	13	0.07964825126597067
 ```
 
-If we visualize this same area in a graphical viewer like Tablet, we see the following:
+If we visualize this same area in a graphical viewer like [Tablet](http://ics.hutton.ac.uk/tablet/), we see the following:
 
 ![](http://jdimatteo.github.io/images/sample_bam_region_count_tablet.png)
 
