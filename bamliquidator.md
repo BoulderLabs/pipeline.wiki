@@ -8,7 +8,7 @@
 * [Developers](#Developers)
     * [getting started check list](#check-list)
     * [program components](#components)
-* FAQ
+* [Frequently Asked Questions (FAQ)](#FAQ)
     * [What do the counts and normalized counts mean exactly?](#count-meaning)
 * [Troubleshooting](#Troubleshooting)
 
@@ -367,8 +367,9 @@ The components of bamliquidator can all be used independently, but are run toget
     * normalized counts, percentiles, and summaries are calculated and stored in hdf5 tables in the counts.h5 file
     * plots are stored in .html files
 
+<a name="FAQ"/>
+# Frequently Asked Questions (FAQ)
 <a name="count-meaning"/>
-# FAQ
 ## What do the counts and normalized counts mean exactly?
 
 blah
