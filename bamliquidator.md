@@ -8,6 +8,8 @@
 * [Developers](#Developers)
     * [getting started check list](#check-list)
     * [program components](#components)
+* FAQ
+    * [What do the counts and normalized counts mean exactly?](#count-meaning)
 * [Troubleshooting](#Troubleshooting)
 
 ![Bam Liquidator Table and Plot](http://jdimatteo.github.io/images/BamLiquidatorTableAndPlot.png)
@@ -364,6 +366,12 @@ The components of bamliquidator can all be used independently, but are run toget
 3. [normalize_plot_and_summarize.py](https://github.com/BradnerLab/pipeline/blob/master/bamliquidator_internal/bamliquidatorbatch/normalize_plot_and_summarize.py): the post-processing of the bin counts
     * normalized counts, percentiles, and summaries are calculated and stored in hdf5 tables in the counts.h5 file
     * plots are stored in .html files
+
+<a name="count-meaning"/>
+# FAQ
+## What do the counts and normalized counts mean exactly?
+
+blah
 
 <a name="Troubleshooting"/>
 # Troubleshooting
