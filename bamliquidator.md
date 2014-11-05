@@ -400,9 +400,9 @@ If we visualize this same area in a graphical viewer like [Tablet](http://ics.hu
 
 ![](http://jdimatteo.github.io/images/sample_bam_region_count_tablet.png)
 
-To the right we see the 13 bases that bamliquidator is reporting as the count in the chr1 region starting at 10,000 and ending at 10,005.  Note that there are 3 reads 40 bases long, and bamliquidator counts all the bases of these 3 reads that overlap the region, even though none of the reads is completely contained in the region.
+To the right we see the 13 bases that bamliquidator is reporting as the count in the chr1 region starting at 10,000 and ending at 10,005.  (Note that there are 3 reads 40 bases long, and bamliquidator counts all the bases of these 3 reads that overlap the region, even though none of the reads is completely contained in the region.)
 
-The total number of mapped reads is 32,643,529 (note that this is the total number of mapped reads, not the total number of mapped bases).  With a region size of 5 and 32.643529 million mapped reads, the normalized counts is calculated as 13/32.643529/5, which equals 0.07964825126597067.  (Note that the total number of mapped reads is  is the number of reads, not number of bases read, so assuming 
+The total number of mapped reads is 32,643,529 (note that this is the total number of mapped reads, not the total number of mapped bases).  With a region size of 5 and 32.643529 million mapped reads, the normalized counts is calculated as 13/32.643529/5, which equals 0.07964825126597067.
 
 Note that bamliquidator (as opposed to bamliqudator_batch.py) reports the count the same way, e.g.
 
