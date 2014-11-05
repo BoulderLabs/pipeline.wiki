@@ -372,7 +372,44 @@ The components of bamliquidator can all be used independently, but are run toget
 <a name="count-meaning"/>
 ## What do the counts and normalized counts mean exactly?
 
-blah
+* The count is the number of read bases in a bin or region.
+* The normalized count is reads per million per basepair: first the count is divided by the total million number of reads in the bam, then we divide by the size of the region.
+
+For example, suppse we run the following command:
+
+```
+$ bamliquidator_batch -r single_region_test.gff --flatten test_hg19.sorted.bam
+```
+
+With the following region file:
+
+```
+$ cat single_region_test.gff 
+chr1	Test1		10000	10005		.		Test1
+```
+
+And we get the following count and normalized count:
+
+```
+$ cat output/region_counts_chr1.tab 
+file_name	region_name	start	stop	strand	count	normalized_count
+20130221_629_hg19.sorted.bam	Test1	10000	10005	.	13	0.07964825126597067
+```
+
+If we visualize this same area in a graphical viewer like Tablet, we see the following:
+
+![](http://jdimatteo.github.io/images/sample_bam_region_count_tablet.png)
+
+To the right we see the 13 bases that bamliquidator is reporting as the count in the chr1 region starting at 10,000 and ending at 10,005.  Note that there are 3 reads 40 bases long, and bamliquidator counts all the bases of these 3 reads that overlap the region, even though none of the reads is completely contained in the region.
+
+The total number of mapped reads is 32,643,529 (32.643529 million).  With a region size of 5, the normalized counts is calculated as 13/32.643529/5, which equals 0.07964825126597067.
+
+Note that bamliquidator (as opposed to bamliqudator_batch.py) reports the count the same way, e.g.
+
+```
+$ bamliquidator test_hg19.bam chr1 10000 10005 . 1 0
+13
+```
 
 <a name="Troubleshooting"/>
 # Troubleshooting
