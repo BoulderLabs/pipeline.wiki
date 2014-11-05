@@ -407,7 +407,7 @@ The total number of mapped reads is 32,643,529 (32.643529 million).  With a regi
 Note that bamliquidator (as opposed to bamliqudator_batch.py) reports the count the same way, e.g.
 
 ```
-$ bamliquidator test_hg19.bam chr1 10000 10005 . 1 0
+$ bamliquidator test_hg19.sorted.bam chr1 10000 10005 . 1 0
 13
 ```
 
