@@ -44,36 +44,30 @@ These instructions only currently work on Ubuntu 12.04 LTS and Ubuntu 14.04 LTS.
  sudo apt-get install bamliquidator
  ```
 
-3. Install the remaining python dependencies (and save the log.txt if you want to uninstall dependencies later):
+3. OPTIONAL: If you'd like to utilize the graphing capabilities, install Bokeh, e.g.
 
  ```
- sudo pip install BamLiquidatorBatch --log log.txt
+ sudo pip install bokeh==0.4.4 "openpyxl>=1.6.1,<2.0.0"
  ```
 
 <a name="Upgrade"/>
 #### Upgrade
-If you've previously installed with apt-get and pip, you can upgrade to the latest version in the future with the following:
+If you've previously installed with apt-get, you can upgrade to the latest version in the future with the following:
 
 ```
 sudo apt-get update
 sudo apt-get install bamliquidator
-sudo pip install BamLiquidatorBatch --upgrade # consider --no-deps
 ```
 
 You can check what the most current released version is at either of these links:
-* https://pypi.python.org/pypi/BamLiquidatorBatch
 * https://launchpad.net/~bradner-computation/+archive/ubuntu/pipeline
 
-You can check the current local installed version with `bamliquidator_batch --version` and `dpkg -s bamliquidator`, e.g.
+You can check the current local installed version with `dpkg -s bamliquidator`, e.g.
 ```
-$ bamliquidator_batch --version
-bamliquidator_batch 0.9.3
 $ dpkg -s bamliquidator | grep 'Version'
 Version: 0.9.3-0ppa1~trusty
 $
 ```
-
-If you versions don't match, it means you upgraded with pip but not apt-get or vice versa -- please follow the upgrade instructions to get the latest version of both.
 
 <a name="Uninstall"/>
 #### Uninstall
@@ -81,10 +75,13 @@ You can uninstall with the following:
 
 ```
 sudo apt-get remove bamliquidator
-sudo pip uninstall BamLiquidatorBatch
 ```
 
-Note that this won't uninstall all dependencies that maybe have been installed as part of installation.  To remove these dependencies do `sudo apt-get remove bamliquidator --auto-remove` and pip uninstall whatever was installed by pip.  pip doesn't provide an "auto-remove" option, but you can check your pip log to see all the installed dependencies listed after "Installing collected packages", e.g. you might end up doing this to uninstall all these dependencies "sudo pip uninstall BamLiquidatorBatch bokeh Flask Jinja2 MarkupSafe Werkzeug greenlet itsdangerous python-dateutil pytz requests six pygments pystache markdown PyYAML nose mock colorama websocket gevent gevent-websocket redis numpy pandas".
+Note that older versions also had a pip component, which may require an additional command:
+
+```
+sudo pip uninstall BamLiquidatorBatch
+```
 
 <a name="Usage"/>
 # Usage
@@ -468,9 +465,9 @@ https://github.com/BradnerLab/pipeline/issues?q=is%3Aissue+
 
 To make it easier for someone to help you, please consider including the following information:
 
-1. Whether you installed from apt-get/pip or whether you built from source
+1. Whether you installed from apt-get or whether you built from source
 2. the output from the following commands:
-    1. if you installed from apt-get/pip:
+    1. if you installed from apt-get:
         * bamliquidator_batch --version
         * dpkg -s bamliquidator | grep 'Version'
         * which bamliquidator_batch
