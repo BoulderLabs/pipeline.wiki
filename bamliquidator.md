@@ -59,7 +59,7 @@ sudo apt-get update
 sudo apt-get install bamliquidator
 ```
 
-You can check what the most current released version is at either of these links:
+You can check what the most current released version here:
 * https://launchpad.net/~bradner-computation/+archive/ubuntu/pipeline
 
 You can check the current local installed version with `dpkg -s bamliquidator`, e.g.
