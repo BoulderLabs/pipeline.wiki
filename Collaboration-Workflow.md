@@ -43,6 +43,7 @@ Bar will update hello.py, and Foo will code review it.
 7. assignee merges branch with master
     * Bar clicks the "Merge pull request" button
     * ![MergePullRequest.png](http://jdimatteo.github.io/images/MergePullRequest.png)
+        * if the pull request can't be merged automatically due to conflicts, read [documentation](https://help.github.com/articles/resolving-a-merge-conflict-from-the-command-line/) or ask another developer for help
     * Bar clicks the "Confirm merge" button
     * the pull request is now marked as merged
     * Bar clicks the "Delete branch" button
@@ -64,4 +65,6 @@ Bar will update hello.py, and Foo will code review it.
     * https://github.com/blog/957-introducing-issue-mentions
     * https://help.github.com/articles/how-do-i-set-up-a-team
     * http://nvie.com/posts/a-successful-git-branching-model/
+    * https://help.github.com/articles/resolving-a-merge-conflict-from-the-command-line/
+    * https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging#Basic-Merge-Conflicts
     * [Version Control with Git](http://www.amazon.com/Version-Control-Git-collaborative-development/dp/1449316387)
