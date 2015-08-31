@@ -320,7 +320,26 @@ sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-pe
             * `ln -s /usr/local/Cellar/samtools/0.1.19/include/bam /usr/local/include/samtools`
                 * the installed samtools version may vary on your system, e.g. replace 0.1.19 with 0.1.20 or whatever number is installed in your /usr/local/Cellar/samtools/ directory
                 * this is so that the sam.h can be found in a default search path in the same directory "samtools" as setup by the Ubuntu package libbam-dev
+    * CentOS 6
+        * these instructions assume the [EPEL](https://fedoraproject.org/wiki/EPEL) repository is used, which can be installed like this:
+            * `sudo yum install wget`
+            * `wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm`
+            * `sudo rpm -ivh epel-release-latest-6.noarch.rpm`
+        * `sudo yum install git make automake gcc gcc-c++ samtools-devel python-devel boost-devel hdf5-devel gperftools-devel tbb-devel zlib-devel lapack-devel samtools`
+        * python 2.7 is required for bamliquidator, this can be installed along with the required modules like this:
+            * `sudo yum install centos-release-SCL`
+            * `sudo yum install python27`
+            * `scl enable python27 bash`
+            * `sudo easy_install-2.7 pip`
+            * `sudo pip install bokeh tables unittest2 scipy`
+            * note that whenever you run bamliquidator_batch, you will need to do so with python 2.7 or later, e.g. by first running `scl enable python27 bash`
 2. checkout, build the code, and verify runs
+    * for CentOS users, the default gcc install is probably too old, you can install a newer version of gcc and set it as the default for a new bash session like this:
+        * `wget http://people.centos.org/tru/devtools-1.1/devtools-1.1.repo -P /etc/yum.repos.d`
+        * `sudo sh -c 'echo "enabled=1" >> /etc/yum.repos.d/devtools-1.1.repo'`
+        * `sudo yum install devtoolset-1.1`
+        * `scl enable devtoolset-1.1 bash`
+
 ```
 $ git clone https://github.com/BradnerLab/pipeline.git
 $ cd pipeline/bamliquidator_internal
