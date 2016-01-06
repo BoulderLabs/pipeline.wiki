@@ -313,7 +313,8 @@ sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-pe
              * `sudo pip install --upgrade tables`
     * Mac OS X (10.8 or later)
         * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities
-            * to install the command line utilities, go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
+            * on XCode 5 or earlier, install the command line utilities: go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
+            * in a terminal, verify that you can run `g++`.  you may get a message that you need to `sudo g++` and accept some Apple terms and conditions
         * install and use [homebrew](http://brew.sh/) for the rest of the dependencies, and then run:
             * `brew tap homebrew/science`
             * `brew install samtools boost hdf5 google-perftools tbb`
