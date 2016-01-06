@@ -321,6 +321,15 @@ sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-pe
             * `ln -s /usr/local/Cellar/samtools/0.1.19/include/bam /usr/local/include/samtools`
                 * the installed samtools version may vary on your system, e.g. replace 0.1.19 with 0.1.20 or whatever number is installed in your /usr/local/Cellar/samtools/ directory
                 * this is so that the sam.h can be found in a default search path in the same directory "samtools" as setup by the Ubuntu package libbam-dev
+            * if `/usr/local/include/` and/or `/usr/local/lib` aren't included in the C++ default search paths, add it, e.g. by adding the following to your `~/.profile`:
+            ```
+export CPATH=/usr/local/include
+export LIBRARY_PATH=/usr/local/lib
+            ```
+        * install [pip](https://pip.readthedocs.org/en/stable/installing/#install-pip)
+             * e.g. download `get-pip.py` then `run sudo python get-pip.py`
+        * `pip install six numexpr cython tables --upgrade --user`
+             * optionally also `pip install bokeh --upgrade --user`
     * CentOS 6
         * these instructions assume the [EPEL](https://fedoraproject.org/wiki/EPEL) repository is used, which can be installed like this:
             * `sudo yum install wget`
