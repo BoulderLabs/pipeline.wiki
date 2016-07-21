@@ -47,7 +47,7 @@ These instructions only currently work on Ubuntu 12.04 LTS and Ubuntu 14.04 LTS.
 3. OPTIONAL: If you'd like to utilize the graphing capabilities, install Bokeh, e.g.
 
  ```
- sudo pip install bokeh==0.4.4 "openpyxl>=1.6.1,<2.0.0"
+ sudo pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0"
  ```
 
 <a name="Upgrade"/>
