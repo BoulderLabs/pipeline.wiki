@@ -295,14 +295,14 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
     * Ubuntu 13.10 or later
         * dependencies in default apt repo:
         ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev libtbb-dev samtools python python-numpy python-pandas python-redis python-pip python-software-properties python-tables python-numexpr
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools python python-numpy python-pandas python-redis python-pip python-software-properties python-tables python-numexpr
         ````
         * install bokeh:
             * `sudo pip install bokeh`
     * Ubuntu 12.04 LTS
         * dependencies in default apt repo:
         ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip python-software-properties samtools libtbb-dev
+sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip python-software-properties samtools libtbb-dev
         ````
         * install bokeh
              * `sudo pip install six --upgrade`
